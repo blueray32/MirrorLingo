@@ -9,6 +9,7 @@ const mockPhrases: Phrase[] = [
     userId: 'test-user',
     phraseId: '1',
     englishText: "Could you take a look at this?",
+    spanishText: "¿Podrías echar un vistazo a esto?",
     intent: IntentCategory.WORK,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString()
@@ -17,6 +18,34 @@ const mockPhrases: Phrase[] = [
     userId: 'test-user',
     phraseId: '2', 
     englishText: "I'm really excited about this project",
+    spanishText: "Estoy muy emocionado con este proyecto",
+    intent: IntentCategory.WORK,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  },
+  {
+    userId: 'test-user',
+    phraseId: '3',
+    englishText: "Let me know if you need anything else",
+    spanishText: "Avísame si necesitas algo más",
+    intent: IntentCategory.WORK,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  },
+  {
+    userId: 'test-user',
+    phraseId: '4',
+    englishText: "Thanks for your help with this",
+    spanishText: "Gracias por tu ayuda con esto",
+    intent: IntentCategory.WORK,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  },
+  {
+    userId: 'test-user',
+    phraseId: '5',
+    englishText: "Can we schedule a meeting tomorrow?",
+    spanishText: "¿Podemos programar una reunión mañana?",
     intent: IntentCategory.WORK,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString()
