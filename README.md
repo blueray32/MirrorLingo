@@ -20,7 +20,7 @@ MirrorLingo revolutionizes language learning by analyzing your unique English sp
 
 ## 🚀 Live Demo
 
-**Web App**: `cd frontend && npm run dev` → http://localhost:3000
+**Web App**: `cd frontend && npm run dev` → http://localhost:3001 (Docker)
 **Mobile App**: `cd MirrorLingoMobile && npm install && npx react-native run-ios`
 
 ### 2-Minute Judge Demo
@@ -247,7 +247,7 @@ Benefits:
 
 *"You don't just learn Spanish – you learn YOUR Spanish."*
 
-**Demo**: http://localhost:3000 | **Code**: https://github.com/blueray32/MirrorLingo | **Team**: @blueray32
+**Demo**: http://localhost:3001 | **Code**: https://github.com/blueray32/MirrorLingo | **Team**: @blueray32
 
 ## 🧪 Testing the Application
 
@@ -273,7 +273,7 @@ npm run build          # Production build test
 ```bash
 # Verify everything works
 cd frontend && npm run dev
-# Test complete workflow at http://localhost:3000
+# Test complete workflow at http://localhost:3001
 ```
 
 ### API Testing (Backend)
@@ -554,7 +554,7 @@ This project showcases **spec-driven development** using Kiro CLI:
 ## 🚀 Getting Started for Judges
 
 ### Quick Demo (No Setup Required)
-1. **Web App**: `cd frontend && npm run dev` → http://localhost:3000
+1. **Web App**: `cd frontend && npm run dev` → http://localhost:3001 (Docker)
 2. **Mobile App**: `cd MirrorLingoMobile && npm install && npx react-native run-ios`
 3. **Enter Sample Phrases**: Use provided examples or your own daily phrases
 4. **Watch AI Analysis**: See real-time idiolect pattern detection (2 seconds)
@@ -565,7 +565,7 @@ This project showcases **spec-driven development** using Kiro CLI:
 
 ### Full Development Setup (5 minutes)
 1. **Clone**: `git clone https://github.com/blueray32/MirrorLingo.git && cd MirrorLingo`
-2. **Web App**: `cd frontend && npm install && npm run dev` → http://localhost:3000
+2. **Web App**: `cd frontend && npm install && npm run dev` → http://localhost:3001 (Docker)
 3. **Mobile App**: `cd ../MirrorLingoMobile && npm install && npx react-native run-ios`
 4. **Test**: Complete phrase analysis and Spanish translation workflow
 5. **Practice**: Try the spaced repetition system with your phrases

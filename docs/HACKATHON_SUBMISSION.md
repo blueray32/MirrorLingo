@@ -123,7 +123,7 @@
 ## 🎮 Judge Experience
 
 ### Instant Demo (2 minutes)
-1. Visit http://localhost:3000
+1. Visit http://localhost:3001
 2. Enter daily phrases or record voice
 3. Watch real-time AI analysis
 4. Generate personalized Spanish translations

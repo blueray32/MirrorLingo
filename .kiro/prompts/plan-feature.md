@@ -40,6 +40,36 @@ So that <benefit/value>
 - Determine minimum viable functionality for demonstration
 - Plan upgrade path from demo to production implementation
 
+**Complexity Tiers (Required for HIGH complexity features):**
+
+For features assessed as HIGH complexity, the plan MUST include:
+
+```markdown
+## Scope Tiers
+
+### Tier 1: Minimum Viable (Required)
+- Core functionality that delivers user value
+- Can be completed in 1-2 sessions
+- Files: [list essential files only]
+
+### Tier 2: Full Implementation (Target)
+- Complete feature as specified
+- All integrations and optimizations
+- Files: [list all planned files]
+
+### Tier 3: Enhanced (Future)
+- Nice-to-have improvements
+- Performance optimizations
+- Advanced features
+
+### Decision Points
+- After Tier 1: Evaluate if Tier 2 is needed for demo
+- If blocked on dependency: Document and proceed with Tier 1
+- Architecture change required: STOP and re-plan
+```
+
+This prevents ad-hoc scope reduction during execution by pre-defining acceptable scope tiers.
+
 ### Phase 2: Codebase Intelligence Gathering
 
 **Use specialized agents and parallel analysis:**

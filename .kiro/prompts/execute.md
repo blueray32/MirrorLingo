@@ -112,9 +112,81 @@ If implementing mobile features, also verify:
 
 Reference: `.kiro/steering/mobile.md` for mobile-specific patterns and troubleshooting
 
-## Output Report
+### 6. Divergence Check (REQUIRED)
 
-Provide summary:
+**Before completing, assess plan adherence:**
+
+Calculate adherence: `(files created + files modified as planned) / total planned files`
+
+**If adherence < 70%:**
+1. STOP and document why divergence was necessary
+2. Consider if a re-plan is needed with new constraints
+3. Get explicit approval before proceeding with different architecture
+
+**Architecture changes require documentation:**
+- Switching from backend to frontend-only
+- Removing planned integrations (Letta, external APIs)
+- Changing data persistence strategy
+
+---
+
+### 7. Create Execution Report (REQUIRED)
+
+**This is NOT optional.** Every execution MUST create an execution report.
+
+Save to: `.agents/execution-reports/{feature-name}.md`
+
+```markdown
+# Execution Report: {Feature Name}
+
+**Date**: {current date}
+**Plan file**: {path to plan}
+**Status**: Complete | Partial | Blocked
+
+## Plan Adherence
+
+| Metric | Planned | Actual |
+|--------|---------|--------|
+| Files to create | X | Y |
+| Files to modify | X | Y |
+| Tests to write | X | Y |
+| Adherence | - | Z% |
+
+## Files Created
+- `path/to/file.ts` - Description
+
+## Files Modified  
+- `path/to/file.ts` - What changed
+
+## Divergences
+
+### Divergence 1: {title}
+- **Planned**: What the plan specified
+- **Actual**: What was implemented
+- **Reason**: Why the change was necessary
+- **Impact**: Effect on feature/architecture
+
+## Validation Results
+{output from validation commands}
+
+## Skipped Items
+- {item} - Reason for skipping
+
+## Recommendations
+- Follow-up work needed
+- Technical debt created
+```
+
+**Why This Matters:**
+- Captures institutional knowledge about implementation decisions
+- Enables system reviews to identify process improvements
+- Creates audit trail for architectural changes
+
+---
+
+## Output Summary
+
+After creating the execution report, provide:
 
 ### Completed Tasks
 - List of all tasks completed
@@ -131,14 +203,20 @@ Provide summary:
 # Output from each validation command
 ```
 
+### Execution Report
+- Path to created execution report
+- Adherence percentage
+- Key divergences (if any)
+
 ### Ready for Commit
 - Confirm all changes are complete
 - Confirm all validations pass
+- Confirm execution report created
 - Ready for `/commit` command
 
 ## Notes
 
-- If you encounter issues not addressed in the plan, document them
-- If you need to deviate from the plan, explain why
+- If you encounter issues not addressed in the plan, document them in execution report
+- If you need to deviate from the plan, explain why in execution report
 - If tests fail, fix implementation until they pass
-- Don't skip validation steps
+- Don't skip validation steps or execution report

@@ -2,7 +2,7 @@
 
 ## 🎯 **Live Demo**
 
-**Instant Demo:** `cd frontend && npm run dev` → http://localhost:3000
+**Instant Demo:** `cd frontend && npm run dev` → http://localhost:3001
 
 **Features to Test:**
 1. 🎤 **Voice Recording** → Record "Could you take a look at this?"
@@ -57,7 +57,7 @@ cd frontend && npm run dev
 
 **2-minute evaluation:**
 1. Run `npm run dev` in frontend folder
-2. Visit http://localhost:3000
+2. Visit http://localhost:3001
 3. Test complete workflow: Voice → Analysis → Spanish → **AI Conversation** → Practice
 4. Experience real spaced repetition and pronunciation feedback
 5. **🆕 Try AI Conversation**: Select topic and chat with AI tutor

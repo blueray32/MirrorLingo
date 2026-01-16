@@ -1,7 +1,7 @@
 # API Documentation
 
 ## Base URL
-- **Development**: `http://localhost:3000/api`
+- **Development**: `http://localhost:3001/api`
 - **Production**: `https://your-api-gateway-url.amazonaws.com`
 
 ## Authentication

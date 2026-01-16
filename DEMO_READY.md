@@ -4,7 +4,7 @@
 
 ### 🖥️ Web Application
 - **Status**: ✅ RUNNING
-- **URL**: http://localhost:3000
+- **URL**: http://localhost:3001
 - **Features Verified**:
   - ✅ Phrase input and analysis
   - ✅ Spanish translation with style preservation
@@ -46,7 +46,7 @@
 ## 🎬 Demo Flow (5-Minute Judge Demo)
 
 ### 1. **Web App Demo** (2 minutes)
-1. Open http://localhost:3000
+1. Open http://localhost:3001
 2. Enter phrases: "Could you help me with this?", "Thanks so much!"
 3. Watch real-time idiolect analysis
 4. Generate Spanish translations (dual: literal + natural)
@@ -111,7 +111,7 @@
 **Setup Time**: 0 seconds (everything pre-configured)
 
 ### **Judge Instructions**:
-1. **Web Demo**: Visit http://localhost:3000
+1. **Web Demo**: Visit http://localhost:3001
 2. **Mobile Demo**: iPhone simulator already running
 3. **Backend**: All APIs functional at http://localhost:3002
 4. **Features**: All 8 major systems operational and tested

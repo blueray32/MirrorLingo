@@ -1,72 +1,173 @@
 ---
-description: Generate implementation report for system review
+description: "Generate execution report template for completed implementation"
+argument-hint: [feature-name]
 ---
 
-# Execution Report
+# Generate Execution Report
 
-Review and deeply analyze the implementation you just completed.
+## Feature: $ARGUMENTS
 
-## Context
+## Purpose
 
-You have just finished implementing a feature. Before moving on, reflect on:
+Create a structured execution report documenting what was implemented vs planned, capturing divergences and their justifications.
 
-- What you implemented
-- How it aligns with the plan
-- What challenges you encountered
-- What diverged and why
+## Process
 
-## Generate Report
+### 1. Locate the Plan
 
-Save to: `.agents/execution-reports/[feature-name].md`
+Find the corresponding plan file:
+```bash
+ls -la .agents/plans/*$ARGUMENTS* 2>/dev/null || ls -la .agents/plans/
+```
 
-### Meta Information
+If no plan exists, note this in the report as "Ad-hoc implementation without plan".
 
-- Plan file: [path to plan that guided this implementation]
-- Files added: [list with paths]
-- Files modified: [list with paths]
-- Lines changed: +X -Y
+### 2. Analyze Implementation
 
-### Validation Results
+Compare plan to actual implementation:
 
-- Syntax & Linting: ✓/✗ [details if failed]
-- Type Checking: ✓/✗ [details if failed]
-- Unit Tests: ✓/✗ [X passed, Y failed]
-- Integration Tests: ✓/✗ [X passed, Y failed]
+**For each planned file, check if it exists:**
+```bash
+# List files that should have been created
+# Check git status for recent changes
+git diff --name-only HEAD~5
+git status --short
+```
 
-### What Went Well
+### 3. Calculate Adherence
 
-List specific things that worked smoothly:
+```
+Adherence = (files created as planned + files modified as planned) / total planned files × 100
+```
 
-- [concrete examples]
+### 4. Generate Report
 
-### Challenges Encountered
+Create file: `.agents/execution-reports/$ARGUMENTS.md`
 
-List specific difficulties:
+## Report Template
 
-- [what was difficult and why]
+```markdown
+# Execution Report: {Feature Name}
 
-### Divergences from Plan
+**Date**: {YYYY-MM-DD}
+**Plan file**: `.agents/plans/{plan-name}.md` or "No plan - ad-hoc implementation"
+**Status**: Complete | Partial | Blocked
 
-For each divergence, document:
+---
 
-**[Divergence Title]**
+## Plan Adherence
 
-- Planned: [what the plan specified]
-- Actual: [what was implemented instead]
-- Reason: [why this divergence occurred]
-- Type: [Better approach found | Plan assumption wrong | Security concern | Performance issue | Other]
+| Metric | Planned | Actual | Notes |
+|--------|---------|--------|-------|
+| Files to create | X | Y | |
+| Files to modify | X | Y | |
+| Tests to write | X | Y | |
+| **Adherence** | - | **Z%** | |
 
-### Skipped Items
+---
 
-List anything from the plan that was not implemented:
+## Files Created
 
-- [what was skipped]
-- Reason: [why it was skipped]
+| File | Planned | Status | Notes |
+|------|---------|--------|-------|
+| `path/to/file.ts` | ✓ | ✅ Created | |
+| `path/to/other.ts` | ✓ | ❌ Skipped | Reason |
 
-### Recommendations
+## Files Modified
 
-Based on this implementation, what should change for next time?
+| File | Planned | Status | Notes |
+|------|---------|--------|-------|
+| `path/to/existing.ts` | ✓ | ✅ Modified | |
 
-- Plan command improvements: [suggestions]
-- Execute command improvements: [suggestions]
-- Steering document additions: [suggestions]
+---
+
+## Divergences
+
+### Divergence 1: {Short Title}
+
+| Aspect | Detail |
+|--------|--------|
+| **Planned** | What the plan specified |
+| **Actual** | What was implemented |
+| **Reason** | Why the change was necessary |
+| **Classification** | Good ✅ (justified) or Bad ❌ (problematic) |
+| **Impact** | Effect on feature/architecture |
+
+### Divergence 2: {Short Title}
+...
+
+---
+
+## Validation Results
+
+### Type Checking
+```bash
+npm run type-check
+# Output:
+```
+
+### Tests
+```bash
+npm test
+# Output:
+```
+
+### Build
+```bash
+npm run build
+# Output:
+```
+
+---
+
+## Skipped Items
+
+| Item | Reason | Follow-up Required |
+|------|--------|-------------------|
+| {feature/file} | {why skipped} | Yes/No |
+
+---
+
+## Technical Debt Created
+
+| Debt | Description | Priority |
+|------|-------------|----------|
+| Missing tests | {description} | P1/P2/P3 |
+| Hardcoded values | {description} | P1/P2/P3 |
+
+---
+
+## Recommendations
+
+### Immediate
+- [ ] {action needed now}
+
+### Follow-up
+- [ ] {action for next sprint}
+
+### Process Improvements
+- [ ] {suggestion for planning/execution process}
+
+---
+
+## Summary
+
+{2-3 sentence summary of what was delivered, key divergences, and overall assessment}
+```
+
+## Output
+
+After generating the report:
+
+1. Confirm file created at `.agents/execution-reports/{feature-name}.md`
+2. Report adherence percentage
+3. List key divergences
+4. Note any follow-up actions required
+
+## Quality Checklist
+
+- [ ] All planned files accounted for (created or documented as skipped)
+- [ ] All divergences have documented reasons
+- [ ] Validation commands were run and results captured
+- [ ] Technical debt is documented with priority
+- [ ] Recommendations are actionable

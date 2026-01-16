@@ -38,3 +38,5 @@ examples/agentic-coding-course-main/
 
 # Examples (reference only)
 examples/
+*.png
+view.xml

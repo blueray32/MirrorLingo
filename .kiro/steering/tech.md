@@ -139,3 +139,27 @@ interface ConversationState {
 - No raw audio storage unless explicitly needed
 - Text transcripts stored instead of audio when possible
 - Transparent data usage policies
+
+
+## Implementation Scope Management
+
+**When a plan specifies Letta integration:**
+- Letta is REQUIRED for features marked as "Letta-powered"
+- Frontend-only alternatives are NOT acceptable substitutes without documented approval
+- If Letta integration is blocked, document the blocker and escalate
+
+**When reducing scope during implementation:**
+- Document in execution report with clear justification
+- Update plan with "Deferred" items and rationale
+- Create follow-up plan for deferred work
+- Never silently skip planned features
+
+**Architecture change thresholds:**
+- Backend → Frontend-only: Requires re-planning
+- Removing external integrations: Requires documented approval
+- Changing data persistence: Requires re-planning
+
+**Execution report is mandatory:**
+- Every implementation MUST create `.agents/execution-reports/{feature}.md`
+- Report must document adherence percentage and all divergences
+- Skipping execution report creates untracked technical debt
