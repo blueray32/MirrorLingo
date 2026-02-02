@@ -1,14 +1,29 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 
-export default function handler(req: NextApiRequest, res: NextApiResponse) {
+function backendBaseUrl() {
+  return process.env.NEXT_PUBLIC_API_URL || 'http://backend:3002'
+}
+
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET')
     return res.status(405).json({ error: 'Method Not Allowed' })
   }
 
-  return res.status(200).json({
-    ok: true,
-    categories: [],
-    notes: 'Stub response (no persistence yet).',
+  const url = `${backendBaseUrl()}/api/mistake-patterns/categories`
+
+  const userId = (req.headers['x-user-id'] as string) || (req.cookies?.userId as string) || process.env.DEMO_USER_ID || 'demo-user'
+
+  const upstream = await fetch(url, {
+    method: 'GET',
+    headers: {
+      ...(req.headers.authorization ? { authorization: String(req.headers.authorization) } : {}),
+      'x-user-id': userId,
+    },
   })
+
+  const text = await upstream.text()
+  res.status(upstream.status)
+  res.setHeader('Content-Type', upstream.headers.get('content-type') || 'application/json')
+  return res.send(text)
 }
