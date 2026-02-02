@@ -45,6 +45,21 @@ MirrorLingo revolutionizes language learning by analyzing your unique English sp
 - **Adaptive Learning**: SM-2 spaced repetition with performance tracking
 - **Real-time Voice**: Background recording with phrase segmentation
 
+## 🧠 Agentic workflow (PAIC)
+
+We use a lightweight *agentic engineering* structure so humans + agents can work consistently:
+
+- `ai-docs/` — high-signal project context (what the agent should “know”)
+- `specs/` — **specs are the plan and the prompt** (objective, acceptance criteria, validation)
+- `.claude/` — reusable prompt templates / commands
+
+Recommended loop for non-trivial changes:
+1) Write a spec in `specs/` (plan = prompt)
+2) **Builder** implements
+3) **Validator** verifies against acceptance criteria + runs tests
+
+Start here: `specs/agentic-setup-v1.md`
+
 ## 🧪 Quality Assurance
 
 ### Testing Coverage
