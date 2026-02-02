@@ -48,10 +48,11 @@ export const Navigation: React.FC<NavigationProps> = ({ currentPage = 'home', is
           <span className={styles.navIcon}>🎓</span>
           <span className={styles.navLabel}>Tutor</span>
         </Link>
-        <Link
-          href="/login"
-          className={styles.navLink}
-        >
+        <Link href="/signup" className={styles.navLink}>
+          <span className={styles.navIcon}>📝</span>
+          <span className={styles.navLabel}>Sign up</span>
+        </Link>
+        <Link href="/login" className={styles.navLink}>
           <span className={styles.navIcon}>🔐</span>
           <span className={styles.navLabel}>Login</span>
         </Link>
