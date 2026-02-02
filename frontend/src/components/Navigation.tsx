@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import styles from './Navigation.module.css';
+import { DemoUserSwitcher } from './DemoUserSwitcher';
 
 interface NavigationProps {
   currentPage?: 'home' | 'conversation' | 'tutor' | 'analytics';
@@ -16,6 +17,9 @@ export const Navigation: React.FC<NavigationProps> = ({ currentPage = 'home', is
       </Link>
 
       <div className={styles.navLinks}>
+        <div className={styles.userSwitcher}>
+          <DemoUserSwitcher />
+        </div>
         <Link
           href="/"
           className={`${styles.navLink} ${currentPage === 'home' ? styles.navLinkActive : ''}`}

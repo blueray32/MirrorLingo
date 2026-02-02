@@ -7,19 +7,20 @@ import { TrainingMixer } from '../components/TrainingMixer';
 import { PronunciationFeedback } from '../components/PronunciationFeedback';
 import { usePhrasesApi } from '../hooks/usePhrasesApi';
 import { QuickPhraseCard } from '../components/QuickPhraseCard';
-
-// Demo user ID
-const DEMO_USER_ID = 'demo-user-123';
+import { useAuth } from '../context/AuthContext';
 
 type TutorTab = 'practice' | 'training' | 'pronunciation' | 'deck';
 
 export default function TutorPage() {
+  const { auth, headers } = useAuth();
+  const userId = auth.demoUserId;
+
   const [activeTab, setActiveTab] = useState<TutorTab>('practice');
   const [selectedPhrase, setSelectedPhrase] = useState<{ english: string, spanish: string } | null>(null);
   const [translations, setTranslations] = useState<Record<string, string>>({});
   const [isLoadingTranslations, setIsLoadingTranslations] = useState(false);
 
-  const { loadPhrases, phrases, profile, isLoading } = usePhrasesApi(DEMO_USER_ID);
+  const { loadPhrases, phrases, profile, isLoading } = usePhrasesApi(userId);
 
   useEffect(() => {
     loadPhrases();
@@ -34,7 +35,7 @@ export default function TutorPage() {
       try {
         const response = await fetch('/api/translations', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-user-id': DEMO_USER_ID },
+          headers: { 'Content-Type': 'application/json', ...headers() },
           body: JSON.stringify({
             phrases: phrases.map(p => p.englishText),
             profile: profile

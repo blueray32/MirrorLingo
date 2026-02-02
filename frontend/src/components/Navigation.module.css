@@ -34,6 +34,12 @@
 .navLinks {
     display: flex;
     gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.userSwitcher {
+    margin-right: 0.5rem;
 }
 
 .navLink {

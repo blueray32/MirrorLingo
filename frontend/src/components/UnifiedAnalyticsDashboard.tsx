@@ -4,8 +4,7 @@ import { useConversationMemory } from '../hooks/useConversationMemory';
 import { usePronunciationEvolution } from '../hooks/usePronunciationEvolution';
 import { useMistakePatterns } from '../hooks/useMistakePatterns';
 import { useSmartLearning } from '../hooks/useSmartLearning';
-
-const DEMO_USER_ID = 'demo-user-123';
+import { useAuth } from '../context/AuthContext';
 
 interface Achievement {
   id: string;
@@ -35,11 +34,14 @@ interface SimpleRecommendation {
 }
 
 export const UnifiedAnalyticsDashboard: React.FC = () => {
-  const { syncStatus, isEnabled: syncEnabled, isSyncing } = useSpacedRepetitionSync(DEMO_USER_ID);
-  const { conversationMemory, isLoading: memoryLoading } = useConversationMemory(DEMO_USER_ID);
-  const { phonemeProgress, isLoading: pronunciationLoading } = usePronunciationEvolution(DEMO_USER_ID);
-  const { mistakeCategories, isLoading: mistakeLoading } = useMistakePatterns(DEMO_USER_ID);
-  const { recommendations: smartRecommendations, isLoading: smartLoading } = useSmartLearning();
+  const { auth } = useAuth();
+  const userId = auth.demoUserId;
+
+  const { syncStatus, isEnabled: syncEnabled, isSyncing } = useSpacedRepetitionSync(userId);
+  const { conversationMemory, isLoading: memoryLoading } = useConversationMemory(userId);
+  const { phonemeProgress, isLoading: pronunciationLoading } = usePronunciationEvolution(userId);
+  const { mistakeCategories, isLoading: mistakeLoading } = useMistakePatterns(userId);
+  const { recommendations: smartRecommendations, isLoading: smartLoading } = useSmartLearning(userId);
 
   const [activeTab, setActiveTab] = useState<'overview' | 'achievements' | 'insights' | 'recommendations' | 'smart'>('overview');
   const [achievements, setAchievements] = useState<Achievement[]>([]);

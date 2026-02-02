@@ -7,11 +7,13 @@ import { BackgroundRecorder } from './BackgroundRecorder';
 import { SpanishTranslations } from './SpanishTranslations';
 import { QuickStatsStrip } from './QuickStatsStrip';
 import Layout from './Layout';
-
-// Demo user ID - in production, get from auth context
-const DEMO_USER_ID = 'demo-user-123';
+import { DemoUserSwitcher } from './DemoUserSwitcher';
+import { useAuth } from '../context/AuthContext';
 
 export const HomeContent: React.FC = () => {
+    const { auth } = useAuth();
+    const userId = auth.demoUserId;
+
     const [inputMode, setInputMode] = useState<'voice' | 'text' | 'background'>('voice');
     const [backgroundRecording, setBackgroundRecording] = useState(false);
     const [isSpeechSupported, setIsSpeechSupported] = useState(true);
@@ -21,7 +23,7 @@ export const HomeContent: React.FC = () => {
         setIsSpeechSupported('webkitSpeechRecognition' in window || 'SpeechRecognition' in window);
     }, []);
 
-    const { phrases, profile, loadPhrases, isLoading } = usePhrasesApi(DEMO_USER_ID);
+    const { phrases, profile, loadPhrases, isLoading } = usePhrasesApi(userId);
 
     useEffect(() => {
         loadPhrases();
@@ -82,7 +84,7 @@ export const HomeContent: React.FC = () => {
                         {inputMode === 'voice' && (
                             <div className={styles.inputContainer}>
                                 <VoiceRecorder
-                                    userId={DEMO_USER_ID}
+                                    userId={userId}
                                     onRecordingComplete={handleRecordingComplete}
                                     onAnalysisComplete={handleAnalysisComplete}
                                 />
@@ -92,7 +94,7 @@ export const HomeContent: React.FC = () => {
                         {inputMode === 'text' && (
                             <div className={styles.inputContainer}>
                                 <PhraseInput
-                                    userId={DEMO_USER_ID}
+                                    userId={userId}
                                     onAnalysisComplete={handleAnalysisComplete}
                                 />
                             </div>
@@ -148,7 +150,7 @@ export const HomeContent: React.FC = () => {
                             <SpanishTranslations
                                 phrases={phrases}
                                 profile={profile!}
-                                userId={DEMO_USER_ID}
+                                userId={userId}
                             />
                         </div>
 
@@ -167,7 +169,7 @@ export const HomeContent: React.FC = () => {
 
                 {/* Background Recorder Component */}
                 <BackgroundRecorder
-                    userId={DEMO_USER_ID}
+                    userId={userId}
                     isActive={backgroundRecording}
                     onPhraseDetected={handlePhraseDetected}
                     onAnalysisComplete={() => {

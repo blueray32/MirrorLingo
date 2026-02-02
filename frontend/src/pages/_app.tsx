@@ -1,6 +1,7 @@
 import type { AppProps } from 'next/app';
 import '../styles/globals.css';
 import { useEffect } from 'react';
+import { AuthProvider } from '../context/AuthContext';
 
 function MyApp({ Component, pageProps }: AppProps) {
     // Suppress hydration warnings in development
@@ -24,7 +25,11 @@ function MyApp({ Component, pageProps }: AppProps) {
         };
     }, []);
 
-    return <Component {...pageProps} />;
+    return (
+        <AuthProvider>
+            <Component {...pageProps} />
+        </AuthProvider>
+    );
 }
 
 export default MyApp;

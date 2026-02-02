@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic';
 import Layout from '../components/Layout';
 import { usePhrasesApi } from '../hooks/usePhrasesApi';
 import styles from './analytics.module.css';
+import { useAuth } from '../context/AuthContext';
 
 const UnifiedAnalyticsDashboard = dynamic(() =>
   import('../components/UnifiedAnalyticsDashboard').then(mod => mod.UnifiedAnalyticsDashboard),
@@ -14,10 +15,11 @@ const IdiolectAnalysis = dynamic(() =>
   { ssr: false }
 );
 
-const DEMO_USER_ID = 'demo-user-123';
-
 export default function AnalyticsPage() {
-  const { phrases, profile, isLoading, loadPhrases } = usePhrasesApi(DEMO_USER_ID);
+  const { auth } = useAuth();
+  const userId = auth.demoUserId;
+
+  const { phrases, profile, isLoading, loadPhrases } = usePhrasesApi(userId);
 
   useEffect(() => {
     loadPhrases();

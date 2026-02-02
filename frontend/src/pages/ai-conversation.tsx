@@ -3,11 +3,12 @@ import Head from 'next/head';
 import Layout from '../components/Layout';
 import { ConversationPractice } from '../components/ConversationPractice';
 import { ConversationTopic, TOPIC_LABELS } from '../types/conversation';
-
-// Demo user ID - in production, get from auth context
-const DEMO_USER_ID = 'demo-user-123';
+import { useAuth } from '../context/AuthContext';
 
 export default function AIConversation() {
+  const { auth } = useAuth();
+  const userId = auth.demoUserId;
+
   const [selectedTopic, setSelectedTopic] = useState<ConversationTopic | null>(null);
   const [sessionActive, setSessionActive] = useState(false);
   const [messageCount, setMessageCount] = useState(0);
@@ -105,7 +106,7 @@ export default function AIConversation() {
 
             <div className="interactive-session">
               <ConversationPractice
-                userId={DEMO_USER_ID}
+                userId={userId}
                 topic={selectedTopic!}
                 onSessionComplete={handleSessionComplete}
               />

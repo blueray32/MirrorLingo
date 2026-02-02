@@ -4,14 +4,16 @@ import { useConversationMemory } from '../hooks/useConversationMemory';
 import { usePronunciationEvolution } from '../hooks/usePronunciationEvolution';
 import { useMistakePatterns } from '../hooks/useMistakePatterns';
 import Link from 'next/link';
-
-const DEMO_USER_ID = 'demo-user-123';
+import { useAuth } from '../context/AuthContext';
 
 export const QuickStatsStrip: React.FC = () => {
-  const { syncStatus } = useSpacedRepetitionSync(DEMO_USER_ID);
-  const { conversationMemory } = useConversationMemory(DEMO_USER_ID);
-  const { phonemeProgress } = usePronunciationEvolution(DEMO_USER_ID);
-  const { mistakeCategories } = useMistakePatterns(DEMO_USER_ID);
+  const { auth } = useAuth();
+  const userId = auth.demoUserId;
+
+  const { syncStatus } = useSpacedRepetitionSync(userId);
+  const { conversationMemory } = useConversationMemory(userId);
+  const { phonemeProgress } = usePronunciationEvolution(userId);
+  const { mistakeCategories } = useMistakePatterns(userId);
 
   const stats = [
     {

@@ -4,15 +4,13 @@ import { useConversationMemory } from './useConversationMemory';
 import { usePronunciationEvolution } from './usePronunciationEvolution';
 import { useMistakePatterns } from './useMistakePatterns';
 
-const DEMO_USER_ID = 'demo-user-123';
-
-export const useSmartLearning = () => {
+export const useSmartLearning = (userId: string) => {
   const [recommendations, setRecommendations] = useState<SmartRecommendation[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const { conversationMemory, isLoading: memoryLoading } = useConversationMemory(DEMO_USER_ID);
-  const { phonemeProgress, isLoading: pronunciationLoading } = usePronunciationEvolution(DEMO_USER_ID);
-  const { mistakeCategories, isLoading: mistakeLoading } = useMistakePatterns(DEMO_USER_ID);
+  const { conversationMemory, isLoading: memoryLoading } = useConversationMemory(userId);
+  const { phonemeProgress, isLoading: pronunciationLoading } = usePronunciationEvolution(userId);
+  const { mistakeCategories, isLoading: mistakeLoading } = useMistakePatterns(userId);
 
   useEffect(() => {
     const allDataLoaded = !memoryLoading && !pronunciationLoading && !mistakeLoading;
