@@ -1,5 +1,5 @@
-import React, { useState, useRef, useCallback } from 'react';
-import { useAudioApi } from '../hooks/useAudioApi';
+import React, { useState, useRef, useCallback } from "react";
+import { useAudioApi } from "../hooks/useAudioApi";
 
 interface VoiceRecorderProps {
   onRecordingComplete: (audioBlob: Blob, duration: number) => void;
@@ -8,7 +8,7 @@ interface VoiceRecorderProps {
 
 export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
   onRecordingComplete,
-  onAnalysisComplete
+  onAnalysisComplete,
 }) => {
   const [isRecording, setIsRecording] = useState(false);
   const [recordingTime, setRecordingTime] = useState(0);
@@ -22,16 +22,16 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
   const startRecording = useCallback(async () => {
     try {
       clearError();
-      const stream = await navigator.mediaDevices.getUserMedia({ 
-        audio: { 
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
           echoCancellation: true,
           noiseSuppression: true,
-          sampleRate: 44100
-        } 
+          sampleRate: 44100,
+        },
       });
 
       mediaRecorderRef.current = new MediaRecorder(stream, {
-        mimeType: 'audio/webm;codecs=opus'
+        mimeType: "audio/webm;codecs=opus",
       });
 
       const chunks: Blob[] = [];
@@ -42,16 +42,16 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
       };
 
       mediaRecorderRef.current.onstop = async () => {
-        const audioBlob = new Blob(chunks, { type: 'audio/webm' });
+        const audioBlob = new Blob(chunks, { type: "audio/webm" });
         onRecordingComplete(audioBlob, recordingTime);
-        
+
         // Upload and process audio
-        const success = await uploadAudio(audioBlob, 'test-user-123');
+        const success = await uploadAudio(audioBlob, "test-user-123");
         if (success) {
           onAnalysisComplete();
         }
-        
-        stream.getTracks().forEach(track => track.stop());
+
+        stream.getTracks().forEach((track) => track.stop());
         setRecordingTime(0);
         if (timerRef.current) {
           clearInterval(timerRef.current);
@@ -64,17 +64,16 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
 
       // Start timer
       timerRef.current = setInterval(() => {
-        setRecordingTime(prev => prev + 1);
+        setRecordingTime((prev) => prev + 1);
       }, 1000);
-
     } catch (error) {
-      console.error('Error starting recording:', error);
-      alert('Could not access microphone. Please check permissions.');
+      console.error("Error starting recording:", error);
+      alert("Could not access microphone. Please check permissions.");
     }
   }, [clearError, uploadAudio, onRecordingComplete, onAnalysisComplete, recordingTime]);
 
   const stopRecording = useCallback(() => {
-    if (mediaRecorderRef.current && mediaRecorderRef.current.state === 'recording') {
+    if (mediaRecorderRef.current && mediaRecorderRef.current.state === "recording") {
       mediaRecorderRef.current.stop();
       setIsRecording(false);
       setAudioLevel(0);
@@ -84,7 +83,7 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
+    return `${mins}:${secs.toString().padStart(2, "0")}`;
   };
 
   if (isUploading) {
@@ -95,7 +94,7 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
           <h3>Processing Your Recording...</h3>
           <p>Analyzing your speech patterns and converting to text</p>
         </div>
-        
+
         <style jsx>{`
           .voice-recorder.processing {
             background: white;
@@ -124,8 +123,12 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
           }
 
           @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+              transform: rotate(0deg);
+            }
+            100% {
+              transform: rotate(360deg);
+            }
           }
 
           .processing-animation h3 {
@@ -166,7 +169,7 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
             </div>
           </div>
         </div>
-        
+
         <style jsx>{`
           .voice-recorder.results {
             background: white;
@@ -255,28 +258,22 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
         </div>
 
         <div className="audio-visualizer">
-          <div 
+          <div
             className="audio-level-bar"
-            style={{ 
+            style={{
               height: `${Math.max(audioLevel * 100, 5)}%`,
-              backgroundColor: isRecording ? '#48bb78' : '#e2e8f0'
+              backgroundColor: isRecording ? "#48bb78" : "#e2e8f0",
             }}
           ></div>
         </div>
 
         <div className="recording-controls">
           {!isRecording ? (
-            <button 
-              onClick={startRecording}
-              className="record-btn start"
-            >
+            <button onClick={startRecording} className="record-btn start">
               🎤 Start Recording
             </button>
           ) : (
-            <button 
-              onClick={stopRecording}
-              className="record-btn stop"
-            >
+            <button onClick={stopRecording} className="record-btn stop">
               ⏹️ Stop Recording
             </button>
           )}
@@ -353,16 +350,25 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
         }
 
         @keyframes pulse {
-          0% { opacity: 1; transform: scale(1); }
-          50% { opacity: 0.5; transform: scale(1.2); }
-          100% { opacity: 1; transform: scale(1); }
+          0% {
+            opacity: 1;
+            transform: scale(1);
+          }
+          50% {
+            opacity: 0.5;
+            transform: scale(1.2);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1);
+          }
         }
 
         .recording-time {
           font-size: 1.5rem;
           font-weight: 600;
           color: #2d3748;
-          font-family: 'Courier New', monospace;
+          font-family: "Courier New", monospace;
         }
 
         .audio-visualizer {

@@ -1,6 +1,7 @@
 # Quick Deploy to Vercel
 
 ## Prerequisites
+
 - Vercel CLI: `npm i -g vercel`
 - AWS credentials configured (for backend)
 
@@ -48,6 +49,7 @@ npm run dev
 ## Hackathon Submission
 
 The application is **production-ready** with:
+
 - ✅ Zero TypeScript errors
 - ✅ Successful builds
 - ✅ Complete functionality

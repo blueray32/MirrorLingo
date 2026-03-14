@@ -1,4 +1,4 @@
-AWSTemplateFormatVersion: '2010-09-09'
+AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
 Description: MirrorLingo - Personalized Spanish Learning App
 
@@ -45,9 +45,9 @@ Resources:
       BucketName: !Sub mirrorlingo-audio-${Environment}-${AWS::AccountId}
       CorsConfiguration:
         CorsRules:
-          - AllowedHeaders: ['*']
+          - AllowedHeaders: ["*"]
             AllowedMethods: [GET, PUT, POST, DELETE]
-            AllowedOrigins: ['*']
+            AllowedOrigins: ["*"]
             MaxAge: 3600
       PublicAccessBlockConfiguration:
         BlockPublicAcls: true
@@ -108,12 +108,12 @@ Resources:
       Policies:
         - DynamoDBCrudPolicy:
             TableName: !Ref PhrasesTable
-        - Version: '2012-10-17'
+        - Version: "2012-10-17"
           Statement:
             - Effect: Allow
               Action:
                 - bedrock:InvokeModel
-              Resource: '*'
+              Resource: "*"
       Events:
         CreatePhrase:
           Type: Api
@@ -141,14 +141,14 @@ Resources:
       Policies:
         - S3CrudPolicy:
             BucketName: !Ref AudioBucket
-        - Version: '2012-10-17'
+        - Version: "2012-10-17"
           Statement:
             - Effect: Allow
               Action:
                 - transcribe:StartTranscriptionJob
                 - transcribe:GetTranscriptionJob
                 - transcribe:ListTranscriptionJobs
-              Resource: '*'
+              Resource: "*"
       Events:
         ProcessAudio:
           Type: Api
@@ -170,12 +170,12 @@ Resources:
       Policies:
         - DynamoDBCrudPolicy:
             TableName: !Ref PhrasesTable
-        - Version: '2012-10-17'
+        - Version: "2012-10-17"
           Statement:
             - Effect: Allow
               Action:
                 - bedrock:InvokeModel
-              Resource: '*'
+              Resource: "*"
       Events:
         GenerateTranslations:
           Type: Api
@@ -190,13 +190,13 @@ Outputs:
     Value: !Sub "https://${MirrorLingoApi}.execute-api.${AWS::Region}.amazonaws.com/${Environment}"
     Export:
       Name: !Sub MirrorLingo-ApiUrl-${Environment}
-  
+
   UserPoolId:
     Description: Cognito User Pool ID
     Value: !Ref UserPool
     Export:
       Name: !Sub MirrorLingo-UserPoolId-${Environment}
-  
+
   UserPoolClientId:
     Description: Cognito User Pool Client ID
     Value: !Ref UserPoolClient

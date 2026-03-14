@@ -1,46 +1,45 @@
-import React, { useState, useEffect } from 'react'
-import { Phrase, IdiolectProfile } from '../types/phrases'
+import React, { useState, useEffect } from "react";
+import { Phrase, IdiolectProfile } from "../types/phrases";
 
 interface AnalyticsDashboardProps {
-  phrases: Phrase[]
-  profile: IdiolectProfile
+  phrases: Phrase[];
+  profile: IdiolectProfile;
 }
 
-export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
-  phrases,
-  profile
-}) => {
-  const [activeTab, setActiveTab] = useState<'overview' | 'progress' | 'patterns'>('overview')
+export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ phrases, profile }) => {
+  const [activeTab, setActiveTab] = useState<"overview" | "progress" | "patterns">("overview");
 
   const stats = {
     totalPhrases: phrases.length,
-    averageConfidence: Math.round(phrases.reduce((sum, p) => sum + (p.confidence || 0), 0) / phrases.length * 100),
+    averageConfidence: Math.round(
+      (phrases.reduce((sum, p) => sum + (p.confidence || 0), 0) / phrases.length) * 100,
+    ),
     mostCommonIntent: getMostCommonIntent(phrases),
     learningStreak: 7, // Mock data
     masteredPhrases: Math.floor(phrases.length * 0.3),
-    practiceTime: 45 // minutes
-  }
+    practiceTime: 45, // minutes
+  };
 
   return (
     <div className="analytics-dashboard">
       <div className="dashboard-header">
         <h2>📊 Your Learning Analytics</h2>
         <div className="tab-navigation">
-          <button 
-            onClick={() => setActiveTab('overview')}
-            className={`tab-btn ${activeTab === 'overview' ? 'active' : ''}`}
+          <button
+            onClick={() => setActiveTab("overview")}
+            className={`tab-btn ${activeTab === "overview" ? "active" : ""}`}
           >
             Overview
           </button>
-          <button 
-            onClick={() => setActiveTab('progress')}
-            className={`tab-btn ${activeTab === 'progress' ? 'active' : ''}`}
+          <button
+            onClick={() => setActiveTab("progress")}
+            className={`tab-btn ${activeTab === "progress" ? "active" : ""}`}
           >
             Progress
           </button>
-          <button 
-            onClick={() => setActiveTab('patterns')}
-            className={`tab-btn ${activeTab === 'patterns' ? 'active' : ''}`}
+          <button
+            onClick={() => setActiveTab("patterns")}
+            className={`tab-btn ${activeTab === "patterns" ? "active" : ""}`}
           >
             Patterns
           </button>
@@ -48,7 +47,7 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
       </div>
 
       <div className="dashboard-content">
-        {activeTab === 'overview' && (
+        {activeTab === "overview" && (
           <div className="overview-tab">
             <div className="stats-grid">
               <div className="stat-card">
@@ -77,21 +76,28 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
               <h3>Quick Insights</h3>
               <div className="insight-item">
                 <span className="insight-icon">💬</span>
-                <span>Your most common context is <strong>{stats.mostCommonIntent}</strong></span>
+                <span>
+                  Your most common context is <strong>{stats.mostCommonIntent}</strong>
+                </span>
               </div>
               <div className="insight-item">
                 <span className="insight-icon">🗣️</span>
-                <span>Your speaking style is <strong>{profile.tone}</strong> and <strong>{profile.formality}</strong></span>
+                <span>
+                  Your speaking style is <strong>{profile.tone}</strong> and{" "}
+                  <strong>{profile.formality}</strong>
+                </span>
               </div>
               <div className="insight-item">
                 <span className="insight-icon">⏱️</span>
-                <span>You've practiced for <strong>{stats.practiceTime} minutes</strong> this week</span>
+                <span>
+                  You've practiced for <strong>{stats.practiceTime} minutes</strong> this week
+                </span>
               </div>
             </div>
           </div>
         )}
 
-        {activeTab === 'progress' && (
+        {activeTab === "progress" && (
           <div className="progress-tab">
             <div className="progress-chart">
               <h3>Learning Progress</h3>
@@ -99,21 +105,21 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
                 <div className="progress-item">
                   <span className="progress-label">Beginner Phrases</span>
                   <div className="progress-bar">
-                    <div className="progress-fill" style={{ width: '85%' }}></div>
+                    <div className="progress-fill" style={{ width: "85%" }}></div>
                   </div>
                   <span className="progress-percent">85%</span>
                 </div>
                 <div className="progress-item">
                   <span className="progress-label">Work Context</span>
                   <div className="progress-bar">
-                    <div className="progress-fill" style={{ width: '70%' }}></div>
+                    <div className="progress-fill" style={{ width: "70%" }}></div>
                   </div>
                   <span className="progress-percent">70%</span>
                 </div>
                 <div className="progress-item">
                   <span className="progress-label">Casual Conversation</span>
                   <div className="progress-bar">
-                    <div className="progress-fill" style={{ width: '60%' }}></div>
+                    <div className="progress-fill" style={{ width: "60%" }}></div>
                   </div>
                   <span className="progress-percent">60%</span>
                 </div>
@@ -141,7 +147,7 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
           </div>
         )}
 
-        {activeTab === 'patterns' && (
+        {activeTab === "patterns" && (
           <div className="patterns-tab">
             <div className="pattern-analysis">
               <h3>Your Speaking Patterns</h3>
@@ -163,14 +169,19 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
                 <span className="rec-icon">💡</span>
                 <div className="rec-content">
                   <div className="rec-title">Focus on Formal Phrases</div>
-                  <div className="rec-description">Your casual style could benefit from more formal Spanish expressions for professional contexts.</div>
+                  <div className="rec-description">
+                    Your casual style could benefit from more formal Spanish expressions for
+                    professional contexts.
+                  </div>
                 </div>
               </div>
               <div className="recommendation-item">
                 <span className="rec-icon">🎯</span>
                 <div className="rec-content">
                   <div className="rec-title">Practice Pronunciation</div>
-                  <div className="rec-description">Try recording yourself saying Spanish phrases to improve accent and fluency.</div>
+                  <div className="rec-description">
+                    Try recording yourself saying Spanish phrases to improve accent and fluency.
+                  </div>
                 </div>
               </div>
             </div>
@@ -435,15 +446,21 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
         }
       `}</style>
     </div>
-  )
-}
+  );
+};
 
 function getMostCommonIntent(phrases: Phrase[]): string {
-  const intentCounts = phrases.reduce((acc, phrase) => {
-    acc[phrase.intent] = (acc[phrase.intent] || 0) + 1
-    return acc
-  }, {} as Record<string, number>)
+  const intentCounts = phrases.reduce(
+    (acc, phrase) => {
+      acc[phrase.intent] = (acc[phrase.intent] || 0) + 1;
+      return acc;
+    },
+    {} as Record<string, number>,
+  );
 
-  return Object.entries(intentCounts)
-    .sort(([,a], [,b]) => b - a)[0]?.[0] || 'casual'
+  return (
+    [...Object.entries(intentCounts)].sort(
+      ([, a]: [string, number], [, b]: [string, number]) => b - a,
+    )[0]?.[0] || "casual"
+  );
 }

@@ -1,14 +1,14 @@
-import React, { useState } from 'react';
-import { usePhrasesApi, usePhraseValidation } from '../hooks/usePhrasesApi';
+import React, { useState } from "react";
+import { usePhrasesApi, usePhraseValidation } from "../hooks/usePhrasesApi";
 
 interface PhraseInputProps {
   onAnalysisComplete?: () => void;
 }
 
 export const PhraseInput: React.FC<PhraseInputProps> = ({ onAnalysisComplete }) => {
-  const [phrases, setPhrases] = useState<string[]>(['', '', '', '', '']);
+  const [phrases, setPhrases] = useState<string[]>(["", "", "", "", ""]);
   const [showAllInputs, setShowAllInputs] = useState(false);
-  
+
   const { submitPhrases, isLoading, error, clearError } = usePhrasesApi();
   const { validatePhrases } = usePhraseValidation();
 
@@ -16,7 +16,7 @@ export const PhraseInput: React.FC<PhraseInputProps> = ({ onAnalysisComplete }) 
     const newPhrases = [...phrases];
     newPhrases[index] = value;
     setPhrases(newPhrases);
-    
+
     // Clear error when user starts typing
     if (error) {
       clearError();
@@ -25,7 +25,7 @@ export const PhraseInput: React.FC<PhraseInputProps> = ({ onAnalysisComplete }) 
 
   const addMoreInputs = () => {
     if (phrases.length < 10) {
-      setPhrases([...phrases, '']);
+      setPhrases([...phrases, ""]);
     }
     setShowAllInputs(true);
   };
@@ -39,11 +39,11 @@ export const PhraseInput: React.FC<PhraseInputProps> = ({ onAnalysisComplete }) 
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     const validation = validatePhrases(phrases);
     if (!validation.valid) {
       // Handle validation errors (could show in UI)
-      console.error('Validation errors:', validation.errors);
+      console.error("Validation errors:", validation.errors);
       return;
     }
 
@@ -53,14 +53,17 @@ export const PhraseInput: React.FC<PhraseInputProps> = ({ onAnalysisComplete }) 
     }
   };
 
-  const filledPhrases = phrases.filter(p => p.trim().length > 0);
+  const filledPhrases = phrases.filter((p) => p.trim().length > 0);
   const displayPhrases = showAllInputs ? phrases : phrases.slice(0, 5);
 
   return (
     <div className="phrase-input-container">
       <div className="header">
         <h2>Tell us how you speak</h2>
-        <p>Enter 5-10 common English phrases you use in daily life. We'll analyze your speaking style to create personalized Spanish lessons.</p>
+        <p>
+          Enter 5-10 common English phrases you use in daily life. We'll analyze your speaking style
+          to create personalized Spanish lessons.
+        </p>
       </div>
 
       <form onSubmit={handleSubmit} className="phrase-form">
@@ -69,9 +72,7 @@ export const PhraseInput: React.FC<PhraseInputProps> = ({ onAnalysisComplete }) 
             <div key={index} className="phrase-input-group">
               <label htmlFor={`phrase-${index}`} className="phrase-label">
                 Phrase {index + 1}
-                {index >= 5 && (
-                  <span className="optional-label">(optional)</span>
-                )}
+                {index >= 5 && <span className="optional-label">(optional)</span>}
               </label>
               <div className="input-with-remove">
                 <input
@@ -95,9 +96,7 @@ export const PhraseInput: React.FC<PhraseInputProps> = ({ onAnalysisComplete }) 
                   </button>
                 )}
               </div>
-              <div className="char-count">
-                {phrase.length}/500
-              </div>
+              <div className="char-count">{phrase.length}/500</div>
             </div>
           ))}
         </div>
@@ -126,21 +125,17 @@ export const PhraseInput: React.FC<PhraseInputProps> = ({ onAnalysisComplete }) 
 
         <div className="form-footer">
           <div className="phrase-count">
-            {filledPhrases.length} phrase{filledPhrases.length !== 1 ? 's' : ''} entered
+            {filledPhrases.length} phrase{filledPhrases.length !== 1 ? "s" : ""} entered
           </div>
-          
-          {error && (
-            <div className="error-message">
-              {error}
-            </div>
-          )}
+
+          {error && <div className="error-message">{error}</div>}
 
           <button
             type="submit"
             className="analyze-btn"
             disabled={isLoading || filledPhrases.length === 0}
           >
-            {isLoading ? 'Analyzing your style...' : 'Analyze My Speaking Style'}
+            {isLoading ? "Analyzing your style..." : "Analyze My Speaking Style"}
           </button>
         </div>
       </form>
@@ -246,7 +241,8 @@ export const PhraseInput: React.FC<PhraseInputProps> = ({ onAnalysisComplete }) 
           text-align: right;
         }
 
-        .add-more-btn, .add-phrase-btn {
+        .add-more-btn,
+        .add-phrase-btn {
           padding: 0.5rem 1rem;
           border: 2px dashed #cbd5e0;
           background: none;
@@ -256,7 +252,8 @@ export const PhraseInput: React.FC<PhraseInputProps> = ({ onAnalysisComplete }) 
           transition: all 0.2s;
         }
 
-        .add-more-btn:hover, .add-phrase-btn:hover {
+        .add-more-btn:hover,
+        .add-phrase-btn:hover {
           border-color: #4299e1;
           color: #4299e1;
         }
@@ -321,7 +318,7 @@ function getPhrasePrompt(index: number): string {
     "e.g., I'll circle back with you on this",
     "e.g., Does that make sense to you?",
     "e.g., I'm running a bit behind schedule",
-    "e.g., Catch you later!"
+    "e.g., Catch you later!",
   ];
   return prompts[index] || "Enter a phrase you commonly use...";
 }

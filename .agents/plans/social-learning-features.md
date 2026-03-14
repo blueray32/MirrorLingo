@@ -65,15 +65,17 @@ Create a comprehensive social learning platform within MirrorLingo that enables 
 ### Patterns to Follow
 
 **Social API Pattern:**
+
 ```typescript
 // Follow existing API patterns from usePhrasesApi.ts
 const useSocialApi = (): SocialApiReturn => {
-  const [friends, setFriends] = useState<Friend[]>([])
-  const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([])
-}
+  const [friends, setFriends] = useState<Friend[]>([]);
+  const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
+};
 ```
 
 **Social Component Pattern:**
+
 ```typescript
 // Follow AnalyticsDashboard.tsx structure
 export const SocialDashboard: React.FC<SocialDashboardProps> = ({
@@ -83,12 +85,13 @@ export const SocialDashboard: React.FC<SocialDashboardProps> = ({
 ```
 
 **Privacy Control Pattern:**
+
 ```typescript
 // Implement privacy-first design
 interface PrivacySettings {
-  shareProgress: boolean
-  showInLeaderboard: boolean
-  allowFriendRequests: boolean
+  shareProgress: boolean;
+  showInLeaderboard: boolean;
+  allowFriendRequests: boolean;
 }
 ```
 
@@ -101,6 +104,7 @@ interface PrivacySettings {
 Set up social infrastructure and privacy controls
 
 **Tasks:**
+
 - Design social data models and database schema
 - Implement privacy controls and user consent system
 - Create basic friend connection system
@@ -111,6 +115,7 @@ Set up social infrastructure and privacy controls
 Implement progress sharing and social analytics
 
 **Tasks:**
+
 - Create progress sharing interface with privacy controls
 - Implement achievement system and milestone tracking
 - Build social analytics dashboard
@@ -121,6 +126,7 @@ Implement progress sharing and social analytics
 Add leaderboards and challenges
 
 **Tasks:**
+
 - Implement leaderboard system with multiple categories
 - Create study challenges and competitions
 - Add streak tracking and social achievements
@@ -131,6 +137,7 @@ Add leaderboards and challenges
 Add study groups and peer learning
 
 **Tasks:**
+
 - Implement study group creation and management
 - Add peer feedback and encouragement system
 - Create community challenges and events
@@ -322,24 +329,28 @@ curl -X GET localhost:3001/social/user-profile/private-user
 ## NOTES
 
 **Privacy-First Design:**
+
 - All social features are opt-in with clear consent
 - Granular privacy controls for each type of social interaction
 - Data minimization - only share what's necessary for the feature
 - User can delete all social data and connections at any time
 
 **Gamification Strategy:**
+
 - Focus on learning achievements rather than just time spent
 - Encourage healthy competition and peer support
 - Recognize diverse learning styles and progress patterns
 - Avoid features that could create negative social pressure
 
 **Community Moderation:**
+
 - Implement reporting system for inappropriate behavior
 - Automated content filtering for shared messages
 - Community guidelines and enforcement mechanisms
 - Support for blocking and privacy protection
 
 **Performance Considerations:**
+
 - Efficient social graph queries using DynamoDB best practices
 - Caching for frequently accessed leaderboards and social data
 - Real-time updates optimized for mobile and web performance

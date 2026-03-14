@@ -63,30 +63,33 @@ Create a language-agnostic architecture that can adapt MirrorLingo's core person
 ### Patterns to Follow
 
 **Language Service Pattern:**
+
 ```typescript
 // Create abstract base for language services
 abstract class BaseLanguageService {
-  abstract translatePhrase(phrase: string, profile: IdiolectProfile): Promise<TranslationResult>
-  abstract getCulturalContext(phrase: string): string
+  abstract translatePhrase(phrase: string, profile: IdiolectProfile): Promise<TranslationResult>;
+  abstract getCulturalContext(phrase: string): string;
 }
 ```
 
 **Language Detection Pattern:**
+
 ```typescript
 // Follow existing service patterns
 export class LanguageService {
-  static detectLanguage(text: string): Promise<LanguageCode>
-  static getSupportedLanguages(): LanguageInfo[]
+  static detectLanguage(text: string): Promise<LanguageCode>;
+  static getSupportedLanguages(): LanguageInfo[];
 }
 ```
 
 **UI Localization Pattern:**
+
 ```typescript
 // Extend existing component patterns
 interface MultiLanguageProps {
-  targetLanguage: LanguageCode
-  sourceLanguage: LanguageCode
-  phrases: Phrase[]
+  targetLanguage: LanguageCode;
+  sourceLanguage: LanguageCode;
+  phrases: Phrase[];
 }
 ```
 
@@ -99,6 +102,7 @@ interface MultiLanguageProps {
 Create language-agnostic architecture and core language management
 
 **Tasks:**
+
 - Design abstract language service architecture
 - Create language detection and management system
 - Refactor existing Spanish service to use new architecture
@@ -109,6 +113,7 @@ Create language-agnostic architecture and core language management
 Implement complete French language support
 
 **Tasks:**
+
 - Create French translation service with cultural adaptation
 - Implement French pronunciation feedback system
 - Add French-specific idiolect analysis patterns
@@ -119,6 +124,7 @@ Implement complete French language support
 Implement complete German language support
 
 **Tasks:**
+
 - Create German translation service with cultural adaptation
 - Implement German pronunciation feedback system
 - Add German-specific idiolect analysis patterns
@@ -129,6 +135,7 @@ Implement complete German language support
 Integrate multi-language system with existing features
 
 **Tasks:**
+
 - Update main UI to support language selection
 - Integrate with existing spaced repetition system
 - Add multi-language analytics and progress tracking
@@ -311,17 +318,20 @@ curl -X POST localhost:3001/translations -d '{"phrases":["Hello"],"targetLanguag
 ## NOTES
 
 **Design Decisions:**
+
 - Use abstract base classes for maintainable language service architecture
 - Implement language detection to auto-suggest target language
 - Maintain separate cultural context databases for accuracy
 - Preserve existing Spanish functionality during refactor
 
 **Cultural Considerations:**
+
 - French: Formal/informal distinctions, regional variations (France vs Quebec)
 - German: Case system complexity, compound word handling, Austrian/Swiss variations
 - Ensure cultural context reflects modern usage patterns
 
 **Performance Considerations:**
+
 - Lazy load language-specific resources to maintain startup performance
 - Cache translation patterns for frequently used phrases
 - Optimize AI prompts for each language's unique characteristics

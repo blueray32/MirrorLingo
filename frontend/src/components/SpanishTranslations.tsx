@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Phrase, IdiolectProfile } from '../types/phrases';
+import React, { useState } from "react";
+import { Phrase, IdiolectProfile } from "../types/phrases";
 
 interface SpanishTranslation {
   literal: string;
@@ -7,7 +7,7 @@ interface SpanishTranslation {
   explanation: string;
   confidence: number;
   culturalNotes?: string;
-  formalityLevel: 'informal' | 'formal';
+  formalityLevel: "informal" | "formal";
 }
 
 interface TranslationResult {
@@ -30,7 +30,7 @@ interface SpanishTranslationsProps {
 export const SpanishTranslations: React.FC<SpanishTranslationsProps> = ({
   phrases,
   profile,
-  onPronunciationPractice
+  onPronunciationPractice,
 }) => {
   const [translations, setTranslations] = useState<TranslationResult[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -38,50 +38,47 @@ export const SpanishTranslations: React.FC<SpanishTranslationsProps> = ({
 
   const handleGenerateTranslations = async () => {
     if (selectedPhrases.length === 0) {
-      alert('Please select at least one phrase to translate');
+      alert("Please select at least one phrase to translate");
       return;
     }
 
     setIsLoading(true);
-    
+
     try {
-      const response = await fetch('/api/translations', {
-        method: 'POST',
+      const response = await fetch("/api/translations", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
-          'x-user-id': 'demo-user-123'
+          "Content-Type": "application/json",
+          "x-user-id": "demo-user-123",
         },
         body: JSON.stringify({
-          phraseIds: selectedPhrases
-        })
+          phraseIds: selectedPhrases,
+        }),
       });
 
       const result = await response.json();
-      
+
       if (result.success) {
         setTranslations(result.data.translations);
       } else {
         throw new Error(result.error);
       }
-      
     } catch (error) {
-      console.error('Translation error:', error);
-      alert('Failed to generate translations. Please try again.');
+      console.error("Translation error:", error);
+      alert("Failed to generate translations. Please try again.");
     } finally {
       setIsLoading(false);
     }
   };
 
   const togglePhraseSelection = (phraseId: string) => {
-    setSelectedPhrases(prev => 
-      prev.includes(phraseId)
-        ? prev.filter(id => id !== phraseId)
-        : [...prev, phraseId]
+    setSelectedPhrases((prev) =>
+      prev.includes(phraseId) ? prev.filter((id) => id !== phraseId) : [...prev, phraseId],
     );
   };
 
   const selectAllPhrases = () => {
-    setSelectedPhrases(phrases.map(p => p.id));
+    setSelectedPhrases(phrases.map((p) => p.id));
   };
 
   const clearSelection = () => {
@@ -93,8 +90,8 @@ export const SpanishTranslations: React.FC<SpanishTranslationsProps> = ({
       <div className="translation-header">
         <h2>🇪🇸 Your Personalized Spanish Translations</h2>
         <p>
-          Based on your {profile.tone} tone and {profile.formality} style,
-          here are Spanish translations that match how you actually speak.
+          Based on your {profile.tone} tone and {profile.formality} style, here are Spanish
+          translations that match how you actually speak.
         </p>
       </div>
 
@@ -114,13 +111,13 @@ export const SpanishTranslations: React.FC<SpanishTranslationsProps> = ({
 
           <div className="phrase-list">
             {phrases.map((phrase) => (
-              <div 
+              <div
                 key={phrase.id}
-                className={`phrase-item ${selectedPhrases.includes(phrase.id) ? 'selected' : ''}`}
+                className={`phrase-item ${selectedPhrases.includes(phrase.id) ? "selected" : ""}`}
                 onClick={() => togglePhraseSelection(phrase.id)}
               >
                 <div className="phrase-checkbox">
-                  <input 
+                  <input
                     type="checkbox"
                     checked={selectedPhrases.includes(phrase.id)}
                     onChange={() => togglePhraseSelection(phrase.id)}
@@ -135,7 +132,7 @@ export const SpanishTranslations: React.FC<SpanishTranslationsProps> = ({
           </div>
 
           <div className="generate-section">
-            <button 
+            <button
               onClick={handleGenerateTranslations}
               disabled={selectedPhrases.length === 0 || isLoading}
               className="generate-btn"
@@ -146,7 +143,7 @@ export const SpanishTranslations: React.FC<SpanishTranslationsProps> = ({
                   Generating Spanish Translations...
                 </>
               ) : (
-                `Generate Spanish for ${selectedPhrases.length} phrase${selectedPhrases.length !== 1 ? 's' : ''}`
+                `Generate Spanish for ${selectedPhrases.length} phrase${selectedPhrases.length !== 1 ? "s" : ""}`
               )}
             </button>
           </div>
@@ -155,7 +152,7 @@ export const SpanishTranslations: React.FC<SpanishTranslationsProps> = ({
         <div className="translations-results">
           <div className="results-header">
             <h3>Your Spanish Translations</h3>
-            <button 
+            <button
               onClick={() => {
                 setTranslations([]);
                 setSelectedPhrases([]);
@@ -210,22 +207,31 @@ export const SpanishTranslations: React.FC<SpanishTranslationsProps> = ({
                 <div className="style-matching">
                   <h5>✨ Style Matching:</h5>
                   <div className="matching-indicators">
-                    <span className={`indicator ${result.styleMatching.tonePreserved ? 'good' : 'neutral'}`}>
-                      {result.styleMatching.tonePreserved ? '✅' : '⚠️'} Tone Preserved
+                    <span
+                      className={`indicator ${result.styleMatching.tonePreserved ? "good" : "neutral"}`}
+                    >
+                      {result.styleMatching.tonePreserved ? "✅" : "⚠️"} Tone Preserved
                     </span>
-                    <span className={`indicator ${result.styleMatching.formalityAdjusted ? 'good' : 'neutral'}`}>
-                      {result.styleMatching.formalityAdjusted ? '✅' : '⚠️'} Formality Matched
+                    <span
+                      className={`indicator ${result.styleMatching.formalityAdjusted ? "good" : "neutral"}`}
+                    >
+                      {result.styleMatching.formalityAdjusted ? "✅" : "⚠️"} Formality Matched
                     </span>
-                    <span className={`indicator ${result.styleMatching.personalityMaintained ? 'good' : 'neutral'}`}>
-                      {result.styleMatching.personalityMaintained ? '✅' : '⚠️'} Personality Maintained
+                    <span
+                      className={`indicator ${result.styleMatching.personalityMaintained ? "good" : "neutral"}`}
+                    >
+                      {result.styleMatching.personalityMaintained ? "✅" : "⚠️"} Personality
+                      Maintained
                     </span>
                   </div>
                 </div>
 
                 {onPronunciationPractice && (
                   <div className="pronunciation-practice">
-                    <button 
-                      onClick={() => onPronunciationPractice(result.englishPhrase, result.translation.natural)}
+                    <button
+                      onClick={() =>
+                        onPronunciationPractice(result.englishPhrase, result.translation.natural)
+                      }
                       className="practice-btn"
                     >
                       🎤 Practice Pronunciation
@@ -270,7 +276,8 @@ export const SpanishTranslations: React.FC<SpanishTranslationsProps> = ({
           gap: 1rem;
         }
 
-        .select-all-btn, .clear-btn {
+        .select-all-btn,
+        .clear-btn {
           padding: 0.5rem 1rem;
           border: 1px solid #e2e8f0;
           background: white;
@@ -279,7 +286,8 @@ export const SpanishTranslations: React.FC<SpanishTranslationsProps> = ({
           font-size: 0.875rem;
         }
 
-        .select-all-btn:hover, .clear-btn:hover {
+        .select-all-btn:hover,
+        .clear-btn:hover {
           background: #f8fafc;
         }
 
@@ -366,8 +374,12 @@ export const SpanishTranslations: React.FC<SpanishTranslationsProps> = ({
         }
 
         @keyframes spin {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
+          0% {
+            transform: rotate(0deg);
+          }
+          100% {
+            transform: rotate(360deg);
+          }
         }
 
         .results-header {

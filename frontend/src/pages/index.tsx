@@ -1,16 +1,16 @@
-import React, { useState, useEffect } from 'react';
-import Head from 'next/head';
-import { PhraseInput } from '../components/PhraseInput';
-import { VoiceRecorder } from '../components/VoiceRecorder';
-import { BackgroundRecorder } from '../components/BackgroundRecorder';
-import { IdiolectAnalysis } from '../components/IdiolectAnalysis';
-import { SpanishTranslations } from '../components/SpanishTranslations';
-import { usePhrasesApi } from '../hooks/usePhrasesApi';
+import Head from "next/head";
+import React, { useState, useEffect } from "react";
+import { BackgroundRecorder } from "../components/BackgroundRecorder";
+import { IdiolectAnalysis } from "../components/IdiolectAnalysis";
+import { PhraseInput } from "../components/PhraseInput";
+import { SpanishTranslations } from "../components/SpanishTranslations";
+import { VoiceRecorder } from "../components/VoiceRecorder";
+import { usePhrasesApi } from "../hooks/usePhrasesApi";
 
 export default function Home() {
   const [showAnalysis, setShowAnalysis] = useState(false);
   const [showTranslations, setShowTranslations] = useState(false);
-  const [inputMode, setInputMode] = useState<'voice' | 'text' | 'background'>('voice');
+  const [inputMode, setInputMode] = useState<"voice" | "text" | "background">("voice");
   const [backgroundRecording, setBackgroundRecording] = useState(false);
   const { phrases, profile, loadPhrases, isLoading } = usePhrasesApi();
 
@@ -28,12 +28,12 @@ export default function Home() {
   };
 
   const handleRecordingComplete = async (audioBlob: Blob, duration: number) => {
-    console.log('Recording completed:', { size: audioBlob.size, duration });
+    console.log("Recording completed:", { size: audioBlob.size, duration });
     // TODO: Send audio to backend for transcription and analysis
   };
 
   const handlePhraseDetected = (phrase: string, confidence: number) => {
-    console.log('Background phrase detected:', { phrase, confidence });
+    console.log("Background phrase detected:", { phrase, confidence });
     // TODO: Add to phrases collection and trigger analysis
   };
 
@@ -51,7 +51,10 @@ export default function Home() {
     <>
       <Head>
         <title>MirrorLingo - Your Personal Spanish Learning Coach</title>
-        <meta name="description" content="Learn Spanish based on your unique speaking style and daily phrases" />
+        <meta
+          name="description"
+          content="Learn Spanish based on your unique speaking style and daily phrases"
+        />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
@@ -62,12 +65,9 @@ export default function Home() {
             <h1>MirrorLingo</h1>
             <p>Your Personal Spanish Learning Coach</p>
           </div>
-          
+
           {showAnalysis && (
-            <button 
-              onClick={handleStartOver}
-              className="start-over-btn"
-            >
+            <button onClick={handleStartOver} className="start-over-btn">
               Analyze New Phrases
             </button>
           )}
@@ -79,54 +79,54 @@ export default function Home() {
               <div className="hero-text">
                 <h2>Learn Spanish That Matches How You Actually Speak</h2>
                 <p>
-                  Record yourself speaking naturally or type your daily phrases. 
-                  MirrorLingo analyzes your personal speaking style and creates Spanish lessons 
-                  based on how you actually communicate.
+                  Record yourself speaking naturally or type your daily phrases. MirrorLingo
+                  analyzes your personal speaking style and creates Spanish lessons based on how you
+                  actually communicate.
                 </p>
               </div>
 
               <div className="input-mode-selector">
-                <button 
-                  onClick={() => setInputMode('voice')}
-                  className={`mode-btn ${inputMode === 'voice' ? 'active' : ''}`}
+                <button
+                  onClick={() => setInputMode("voice")}
+                  className={`mode-btn ${inputMode === "voice" ? "active" : ""}`}
                 >
                   🎤 Record Voice
                 </button>
-                <button 
-                  onClick={() => setInputMode('text')}
-                  className={`mode-btn ${inputMode === 'text' ? 'active' : ''}`}
+                <button
+                  onClick={() => setInputMode("text")}
+                  className={`mode-btn ${inputMode === "text" ? "active" : ""}`}
                 >
                   ✏️ Type Phrases
                 </button>
-                <button 
+                <button
                   onClick={() => {
-                    setInputMode('background');
+                    setInputMode("background");
                     setBackgroundRecording(!backgroundRecording);
                   }}
-                  className={`mode-btn ${inputMode === 'background' ? 'active' : ''}`}
+                  className={`mode-btn ${inputMode === "background" ? "active" : ""}`}
                 >
                   🔄 Background Mode
                 </button>
               </div>
 
-              {inputMode === 'voice' ? (
-                <VoiceRecorder 
+              {inputMode === "voice" ? (
+                <VoiceRecorder
                   onRecordingComplete={handleRecordingComplete}
                   onAnalysisComplete={handleAnalysisComplete}
                 />
-              ) : inputMode === 'background' ? (
+              ) : inputMode === "background" ? (
                 <div className="background-mode-info">
                   <h3>Background Learning Mode</h3>
                   <p>
-                    MirrorLingo will listen in the background and automatically detect 
-                    phrases as you speak naturally throughout your day.
+                    MirrorLingo will listen in the background and automatically detect phrases as
+                    you speak naturally throughout your day.
                   </p>
                   <div className="background-controls">
-                    <button 
+                    <button
                       onClick={() => setBackgroundRecording(!backgroundRecording)}
-                      className={`background-toggle ${backgroundRecording ? 'active' : ''}`}
+                      className={`background-toggle ${backgroundRecording ? "active" : ""}`}
                     >
-                      {backgroundRecording ? '⏹️ Stop Learning' : '▶️ Start Learning'}
+                      {backgroundRecording ? "⏹️ Stop Learning" : "▶️ Start Learning"}
                     </button>
                   </div>
                 </div>
@@ -136,11 +136,8 @@ export default function Home() {
             </div>
           ) : showTranslations ? (
             <div className="translations-section">
-              <SpanishTranslations 
-                phrases={phrases} 
-                profile={profile!}
-              />
-              
+              <SpanishTranslations phrases={phrases} profile={profile!} />
+
               <div className="navigation-buttons">
                 <button onClick={() => setShowTranslations(false)} className="back-btn">
                   ← Back to Analysis
@@ -152,19 +149,18 @@ export default function Home() {
             </div>
           ) : (
             <div className="analysis-section">
-              <IdiolectAnalysis 
-                phrases={phrases} 
-                profile={profile} 
-                isLoading={isLoading}
-              />
-              
+              <IdiolectAnalysis phrases={phrases} profile={profile} isLoading={isLoading} />
+
               {profile && (
                 <div className="next-steps">
                   <h3>What's Next?</h3>
                   <div className="next-steps-grid">
                     <div className="step-card">
                       <h4>🎯 Spanish Translations</h4>
-                      <p>Get personalized Spanish versions of your phrases with literal and natural translations</p>
+                      <p>
+                        Get personalized Spanish versions of your phrases with literal and natural
+                        translations
+                      </p>
                       <button onClick={handleShowTranslations} className="step-btn active">
                         Generate Spanish
                       </button>
@@ -172,12 +168,18 @@ export default function Home() {
                     <div className="step-card">
                       <h4>🔄 Spaced Practice</h4>
                       <p>Review your phrases with adaptive scheduling to build long-term memory</p>
-                      <button className="step-btn" disabled>Coming Soon</button>
+                      <button className="step-btn" disabled>
+                        Coming Soon
+                      </button>
                     </div>
                     <div className="step-card">
                       <h4>🎓 Mistake Coaching</h4>
-                      <p>Get targeted lessons on grammar patterns specific to your speaking style</p>
-                      <button className="step-btn" disabled>Coming Soon</button>
+                      <p>
+                        Get targeted lessons on grammar patterns specific to your speaking style
+                      </p>
+                      <button className="step-btn" disabled>
+                        Coming Soon
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -191,7 +193,7 @@ export default function Home() {
         </footer>
 
         {/* Background Recorder - always rendered when active */}
-        <BackgroundRecorder 
+        <BackgroundRecorder
           isActive={backgroundRecording}
           onPhraseDetected={handlePhraseDetected}
         />
@@ -434,7 +436,8 @@ export default function Home() {
           border-top: 1px solid #e2e8f0;
         }
 
-        .back-btn, .start-over-btn {
+        .back-btn,
+        .start-over-btn {
           padding: 0.75rem 1.5rem;
           border: none;
           border-radius: 0.5rem;
@@ -515,9 +518,9 @@ export default function Home() {
         body {
           max-width: 100vw;
           overflow-x: hidden;
-          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-            'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-            sans-serif;
+          font-family:
+            -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell",
+            "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
         }

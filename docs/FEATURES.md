@@ -3,19 +3,22 @@
 ## 🎤 Advanced Voice Recording System
 
 ### Three Input Modes
+
 1. **🎤 Single Recording**: Traditional voice recording with real-time visualization
 2. **✏️ Text Input**: Manual phrase entry with smart validation
 3. **🔄 Background Mode**: Continuous voice activity detection for natural learning
 
 ### Voice Processing Pipeline
+
 ```
-Voice Input → Web Audio API → Voice Activity Detection → 
-S3 Storage → AWS Transcribe → Speech Metrics Analysis → 
-Enhanced Idiolect Analysis → Spanish Translation Engine → 
+Voice Input → Web Audio API → Voice Activity Detection →
+S3 Storage → AWS Transcribe → Speech Metrics Analysis →
+Enhanced Idiolect Analysis → Spanish Translation Engine →
 Personalized Spanish Lessons
 ```
 
 ### Speech Metrics Analysis
+
 - **Speaking Pace**: Words per minute analysis (fast/normal/deliberate speakers)
 - **Filler Word Detection**: "Um", "uh", "like", "you know" frequency analysis
 - **Pause Patterns**: Average pause length and thoughtful pause detection
@@ -25,18 +28,21 @@ Personalized Spanish Lessons
 ## 🇪🇸 Spanish Translation Engine
 
 ### Dual Translation System
+
 - **Literal Translations**: Word-for-word Spanish for grammar learning
 - **Natural Translations**: Style-matched Spanish that preserves user's personality
 - **Cultural Adaptation**: Regional variations and cultural context
 - **Learning Enhancement**: Personalized tips based on speaking patterns
 
 ### Style Preservation Technology
+
 - **Tone Matching**: Casual speakers get casual Spanish, formal speakers get formal Spanish
 - **Personality Maintenance**: Contractions, politeness, energy level preserved
 - **Formality Adjustment**: Automatic adjustment to match user's communication style
 - **Cultural Context**: Regional Spanish variations and idiomatic expressions
 
 ### Translation Features
+
 - **Batch Processing**: Translate multiple phrases efficiently
 - **Style Matching Analysis**: Visual feedback on translation quality
 - **Confidence Scoring**: Reliability metrics for translation accuracy
@@ -45,6 +51,7 @@ Personalized Spanish Lessons
 ## 🧠 Enhanced AI Analysis
 
 ### Idiolect Pattern Detection
+
 - **Tone Analysis**: Very casual to very formal spectrum
 - **Formality Levels**: Informal, semi-formal, formal language usage
 - **Speech-Specific Patterns**: Combines text analysis with voice characteristics
@@ -52,6 +59,7 @@ Personalized Spanish Lessons
 - **Confidence Metrics**: Reliability scoring for all analysis results
 
 ### Advanced Pattern Recognition
+
 - **Fast Speaker Detection**: >180 WPM with energetic speech patterns
 - **Deliberate Speaker**: <120 WPM with thoughtful pauses
 - **Filler Word Usage**: Quantified speech disfluencies (>5% threshold)
@@ -61,18 +69,21 @@ Personalized Spanish Lessons
 ## 🎨 User Experience Features
 
 ### Real-time Audio Visualization
+
 - **Live Audio Levels**: Real-time microphone input visualization
 - **Voice Activity Detection**: Automatic phrase boundary detection
 - **Recording Status**: Clear visual feedback for recording state
 - **Processing Updates**: Dynamic status messages during analysis
 
 ### Background Learning Mode
+
 - **Non-intrusive UI**: Floating widget with minimal screen space
 - **Continuous Listening**: Always-on phrase detection
 - **Automatic Segmentation**: Silence-based phrase boundaries
 - **Live Phrase Detection**: Real-time phrase capture and display
 
 ### Responsive Design
+
 - **Mobile Optimized**: Touch-friendly controls and layouts
 - **Cross-browser Support**: Works on Chrome, Safari, Firefox, Edge
 - **Accessibility**: Keyboard navigation and screen reader support
@@ -81,6 +92,7 @@ Personalized Spanish Lessons
 ## 🏗️ Technical Architecture
 
 ### Frontend Components
+
 - **VoiceRecorder**: Single-session recording with visualization
 - **BackgroundRecorder**: Continuous voice activity detection
 - **PhraseInput**: Traditional text input with validation
@@ -89,6 +101,7 @@ Personalized Spanish Lessons
 - **useAudioApi**: Audio upload and processing hook
 
 ### Backend Services
+
 - **TranscriptionService**: Advanced AWS Transcribe integration
 - **IdiolectAnalyzer**: Enhanced analysis with speech metrics
 - **SpanishTranslationService**: AI-powered translation with style preservation
@@ -98,6 +111,7 @@ Personalized Spanish Lessons
 - **DynamoDB**: Scalable data persistence
 
 ### AWS Infrastructure
+
 - **Lambda Functions**: Auto-scaling serverless compute
 - **API Gateway**: RESTful API with CORS support
 - **S3 Storage**: Secure audio file storage
@@ -108,6 +122,7 @@ Personalized Spanish Lessons
 ## 📊 Data Models
 
 ### Speech Metrics
+
 ```typescript
 interface SpeechMetrics {
   wordsPerMinute: number;
@@ -123,6 +138,7 @@ interface SpeechMetrics {
 ```
 
 ### Enhanced Phrase Model
+
 ```typescript
 interface Phrase {
   userId: string;
@@ -139,12 +155,14 @@ interface Phrase {
 ## 🔒 Security & Privacy
 
 ### Data Protection
+
 - **User Isolation**: Complete data separation by user ID
 - **Encryption**: At rest (DynamoDB, S3) and in transit (HTTPS)
 - **Access Control**: IAM roles with least privilege
 - **Audio Retention**: Configurable retention policies
 
 ### Privacy Controls
+
 - **Local Processing**: Audio analysis happens in AWS, not third-party
 - **Transparent Usage**: Clear data usage policies
 - **User Control**: Delete data and recordings anytime
@@ -153,12 +171,14 @@ interface Phrase {
 ## 🚀 Performance Optimizations
 
 ### Frontend Performance
+
 - **Lazy Loading**: Components loaded on demand
 - **Audio Compression**: Efficient WebM/Opus encoding
 - **Real-time Processing**: Minimal latency audio visualization
 - **Responsive UI**: Smooth animations and transitions
 
 ### Backend Scalability
+
 - **Serverless Auto-scaling**: Lambda functions scale automatically
 - **DynamoDB On-demand**: Pay-per-request pricing model
 - **S3 Optimization**: Efficient audio storage and retrieval
@@ -167,12 +187,14 @@ interface Phrase {
 ## 🎯 Production Readiness
 
 ### Quality Assurance
+
 - **Zero TypeScript Errors**: Complete type safety
 - **Build Validation**: Successful production builds
 - **Error Handling**: Graceful fallbacks and user feedback
 - **Cross-platform Testing**: Works on desktop and mobile
 
 ### Deployment Ready
+
 - **Infrastructure as Code**: Complete AWS SAM template
 - **Environment Configuration**: Dev/staging/prod environments
 - **Monitoring**: CloudWatch logs and metrics

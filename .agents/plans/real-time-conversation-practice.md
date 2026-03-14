@@ -62,23 +62,29 @@ Create an AI conversation partner that adapts to the user's idiolect, provides c
 ### Patterns to Follow
 
 **API Integration Pattern:**
+
 ```typescript
 // Mirror pattern from bedrockService.ts
 export class ConversationService {
-  static async generateResponse(message: string, context: ConversationContext): Promise<ConversationResponse>
+  static async generateResponse(
+    message: string,
+    context: ConversationContext,
+  ): Promise<ConversationResponse>;
 }
 ```
 
 **Voice Processing Pattern:**
+
 ```typescript
 // Follow useAudioApi.ts pattern
 const useConversationApi = (): ConversationApiReturn => {
-  const [isListening, setIsListening] = useState(false)
-  const [isProcessing, setIsProcessing] = useState(false)
-}
+  const [isListening, setIsListening] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
+};
 ```
 
 **Component Structure Pattern:**
+
 ```typescript
 // Follow VoiceRecorder.tsx pattern
 export const ConversationPractice: React.FC<ConversationPracticeProps> = ({
@@ -96,6 +102,7 @@ export const ConversationPractice: React.FC<ConversationPracticeProps> = ({
 Set up conversation infrastructure and basic AI integration
 
 **Tasks:**
+
 - Configure OpenAI GPT-4 API credentials and rate limiting
 - Create conversation data models and TypeScript interfaces
 - Set up real-time audio processing pipeline
@@ -106,6 +113,7 @@ Set up conversation infrastructure and basic AI integration
 Implement main conversation functionality
 
 **Tasks:**
+
 - Build conversation service with GPT-4 integration
 - Create conversation practice UI component
 - Implement voice-to-voice conversation flow
@@ -116,6 +124,7 @@ Implement main conversation functionality
 Connect conversation system with existing MirrorLingo features
 
 **Tasks:**
+
 - Integrate with user's idiolect profile for personalized responses
 - Connect to existing voice recording and transcription systems
 - Add conversation practice to main navigation
@@ -126,6 +135,7 @@ Connect conversation system with existing MirrorLingo features
 Comprehensive testing of conversation functionality
 
 **Tasks:**
+
 - Unit tests for conversation service and API integration
 - Integration tests for voice-to-voice workflow
 - User experience testing for conversation flow
@@ -275,17 +285,20 @@ curl -X POST localhost:3001/conversation/chat -d '{"message":"Hola","userId":"te
 ## NOTES
 
 **Design Decisions:**
+
 - Use GPT-4 for superior conversation quality over GPT-3.5
 - Implement streaming responses for better real-time feel
 - Maintain conversation context for up to 10 exchanges
 - Integrate with existing idiolect system for personalization
 
 **Performance Considerations:**
+
 - Implement response caching for common conversation patterns
 - Use WebSocket connections for real-time communication
 - Optimize audio processing pipeline for minimal latency
 
 **Security Considerations:**
+
 - Sanitize all user inputs before sending to GPT-4
 - Implement rate limiting to prevent API abuse
 - Store conversation history with proper user isolation

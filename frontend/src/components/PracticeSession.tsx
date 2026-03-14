@@ -1,39 +1,43 @@
-import React, { useState, useEffect } from 'react'
-import { SpacedRepetitionScheduler, ReviewItem, PerformanceRating } from '../utils/spacedRepetition'
-import { Phrase, IdiolectProfile } from '../types/phrases'
+import React, { useState, useEffect } from "react";
+import { Phrase, IdiolectProfile } from "../types/phrases";
+import {
+  SpacedRepetitionScheduler,
+  ReviewItem,
+  PerformanceRating,
+} from "../utils/spacedRepetition";
 
 interface PracticeSessionProps {
-  phrases: Phrase[]
-  profile: IdiolectProfile
-  onSessionComplete: (results: SessionResults) => void
+  phrases: Phrase[];
+  profile: IdiolectProfile;
+  onSessionComplete: (results: SessionResults) => void;
 }
 
 interface SessionResults {
-  totalReviewed: number
-  correctAnswers: number
-  averageRating: number
-  timeSpent: number
+  totalReviewed: number;
+  correctAnswers: number;
+  averageRating: number;
+  timeSpent: number;
 }
 
 export const PracticeSession: React.FC<PracticeSessionProps> = ({
   phrases,
   profile,
-  onSessionComplete
+  onSessionComplete,
 }) => {
-  const [scheduler] = useState(() => new SpacedRepetitionScheduler())
-  const [reviewItems, setReviewItems] = useState<ReviewItem[]>([])
-  const [currentItem, setCurrentItem] = useState<ReviewItem | null>(null)
-  const [showAnswer, setShowAnswer] = useState(false)
-  const [sessionStartTime] = useState(() => Date.now())
+  const [scheduler] = useState(() => new SpacedRepetitionScheduler());
+  const [reviewItems, setReviewItems] = useState<ReviewItem[]>([]);
+  const [currentItem, setCurrentItem] = useState<ReviewItem | null>(null);
+  const [showAnswer, setShowAnswer] = useState(false);
+  const [sessionStartTime] = useState(() => Date.now());
   const [sessionStats, setSessionStats] = useState({
     reviewed: 0,
     correct: 0,
-    ratings: [] as number[]
-  })
+    ratings: [] as number[],
+  });
 
   useEffect(() => {
     // Convert phrases to review items
-    const items: ReviewItem[] = phrases.map(phrase => ({
+    const items: ReviewItem[] = phrases.map((phrase) => ({
       id: phrase.id,
       content: phrase.text,
       translation: `Spanish translation for: ${phrase.text}`, // TODO: Use real translations
@@ -42,48 +46,50 @@ export const PracticeSession: React.FC<PracticeSessionProps> = ({
       repetitions: 0,
       nextReview: new Date(),
       createdAt: new Date(phrase.createdAt),
-      lastReviewed: null
-    }))
+      lastReviewed: null,
+    }));
 
-    const dueItems = scheduler.getDueItems(items)
-    setReviewItems(dueItems)
-    
+    const dueItems = scheduler.getDueItems(items);
+    setReviewItems(dueItems);
+
     if (dueItems.length > 0) {
-      setCurrentItem(dueItems[0])
+      setCurrentItem(dueItems[0]);
     }
-  }, [phrases, scheduler])
+  }, [phrases, scheduler]);
 
   const handleRating = (rating: PerformanceRating) => {
-    if (!currentItem) return
+    if (!currentItem) {
+      return;
+    }
 
-    const updatedItem = scheduler.processReview(currentItem, rating)
+    const updatedItem = scheduler.processReview(currentItem, rating);
     const newStats = {
       reviewed: sessionStats.reviewed + 1,
       correct: sessionStats.correct + (rating >= PerformanceRating.GOOD ? 1 : 0),
-      ratings: [...sessionStats.ratings, rating]
-    }
+      ratings: [...sessionStats.ratings, rating],
+    };
 
-    setSessionStats(newStats)
+    setSessionStats(newStats);
 
     // Move to next item
-    const remainingItems = reviewItems.filter(item => item.id !== currentItem.id)
-    
+    const remainingItems = reviewItems.filter((item) => item.id !== currentItem.id);
+
     if (remainingItems.length > 0) {
-      setCurrentItem(remainingItems[0])
-      setShowAnswer(false)
+      setCurrentItem(remainingItems[0]);
+      setShowAnswer(false);
     } else {
       // Session complete
-      const timeSpent = (Date.now() - sessionStartTime) / 1000
-      const averageRating = newStats.ratings.reduce((a, b) => a + b, 0) / newStats.ratings.length
-      
+      const timeSpent = (Date.now() - sessionStartTime) / 1000;
+      const averageRating = newStats.ratings.reduce((a, b) => a + b, 0) / newStats.ratings.length;
+
       onSessionComplete({
         totalReviewed: newStats.reviewed,
         correctAnswers: newStats.correct,
         averageRating,
-        timeSpent
-      })
+        timeSpent,
+      });
     }
-  }
+  };
 
   if (!currentItem) {
     return (
@@ -94,7 +100,7 @@ export const PracticeSession: React.FC<PracticeSessionProps> = ({
           <p>Come back later for more practice.</p>
         </div>
       </div>
-    )
+    );
   }
 
   return (
@@ -116,10 +122,7 @@ export const PracticeSession: React.FC<PracticeSessionProps> = ({
         {!showAnswer ? (
           <div className="reveal-section">
             <p>Think of the Spanish translation, then reveal the answer.</p>
-            <button 
-              onClick={() => setShowAnswer(true)}
-              className="reveal-btn"
-            >
+            <button onClick={() => setShowAnswer(true)} className="reveal-btn">
               Show Spanish
             </button>
           </div>
@@ -132,25 +135,25 @@ export const PracticeSession: React.FC<PracticeSessionProps> = ({
             <div className="rating-buttons">
               <p>How well did you remember this?</p>
               <div className="rating-grid">
-                <button 
+                <button
                   onClick={() => handleRating(PerformanceRating.AGAIN)}
                   className="rating-btn again"
                 >
                   😵 Again
                 </button>
-                <button 
+                <button
                   onClick={() => handleRating(PerformanceRating.HARD)}
                   className="rating-btn hard"
                 >
                   😅 Hard
                 </button>
-                <button 
+                <button
                   onClick={() => handleRating(PerformanceRating.GOOD)}
                   className="rating-btn good"
                 >
                   😊 Good
                 </button>
-                <button 
+                <button
                   onClick={() => handleRating(PerformanceRating.EASY)}
                   className="rating-btn easy"
                 >
@@ -310,5 +313,5 @@ export const PracticeSession: React.FC<PracticeSessionProps> = ({
         }
       `}</style>
     </div>
-  )
-}
+  );
+};

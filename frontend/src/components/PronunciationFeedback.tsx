@@ -1,80 +1,80 @@
-import React, { useState, useRef } from 'react'
+import React, { useState, useRef } from "react";
 
 interface PronunciationFeedbackProps {
-  spanishPhrase: string
-  englishPhrase: string
-  onComplete: (score: number) => void
+  spanishPhrase: string;
+  englishPhrase: string;
+  onComplete: (score: number) => void;
 }
 
 export const PronunciationFeedback: React.FC<PronunciationFeedbackProps> = ({
   spanishPhrase,
   englishPhrase,
-  onComplete
+  onComplete,
 }) => {
-  const [isRecording, setIsRecording] = useState(false)
-  const [isAnalyzing, setIsAnalyzing] = useState(false)
-  const [feedback, setFeedback] = useState<PronunciationFeedback | null>(null)
-  const [playbackUrl, setPlaybackUrl] = useState<string | null>(null)
+  const [isRecording, setIsRecording] = useState(false);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [feedback, setFeedback] = useState<PronunciationFeedback | null>(null);
+  const [playbackUrl, setPlaybackUrl] = useState<string | null>(null);
 
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null)
-  const audioChunksRef = useRef<Blob[]>([])
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
 
   const startRecording = async () => {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-      mediaRecorderRef.current = new MediaRecorder(stream)
-      audioChunksRef.current = []
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      mediaRecorderRef.current = new MediaRecorder(stream);
+      audioChunksRef.current = [];
 
       mediaRecorderRef.current.ondataavailable = (event) => {
-        audioChunksRef.current.push(event.data)
-      }
+        audioChunksRef.current.push(event.data);
+      };
 
       mediaRecorderRef.current.onstop = async () => {
-        const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/wav' })
-        const url = URL.createObjectURL(audioBlob)
-        setPlaybackUrl(url)
-        
-        setIsAnalyzing(true)
+        const audioBlob = new Blob(audioChunksRef.current, { type: "audio/wav" });
+        const url = URL.createObjectURL(audioBlob);
+        setPlaybackUrl(url);
+
+        setIsAnalyzing(true);
         // Simulate pronunciation analysis
         setTimeout(() => {
-          const mockFeedback = generateMockFeedback(spanishPhrase)
-          setFeedback(mockFeedback)
-          setIsAnalyzing(false)
-          onComplete(mockFeedback.overallScore)
-        }, 2000)
+          const mockFeedback = generateMockFeedback(spanishPhrase);
+          setFeedback(mockFeedback);
+          setIsAnalyzing(false);
+          onComplete(mockFeedback.overallScore);
+        }, 2000);
 
-        stream.getTracks().forEach(track => track.stop())
-      }
+        stream.getTracks().forEach((track) => track.stop());
+      };
 
-      mediaRecorderRef.current.start()
-      setIsRecording(true)
+      mediaRecorderRef.current.start();
+      setIsRecording(true);
     } catch (error) {
-      console.error('Error starting recording:', error)
-      alert('Could not access microphone')
+      console.error("Error starting recording:", error);
+      alert("Could not access microphone");
     }
-  }
+  };
 
   const stopRecording = () => {
     if (mediaRecorderRef.current && isRecording) {
-      mediaRecorderRef.current.stop()
-      setIsRecording(false)
+      mediaRecorderRef.current.stop();
+      setIsRecording(false);
     }
-  }
+  };
 
   const playExample = () => {
     // Text-to-speech for Spanish phrase
-    const utterance = new SpeechSynthesisUtterance(spanishPhrase)
-    utterance.lang = 'es-ES'
-    utterance.rate = 0.8
-    speechSynthesis.speak(utterance)
-  }
+    const utterance = new SpeechSynthesisUtterance(spanishPhrase);
+    utterance.lang = "es-ES";
+    utterance.rate = 0.8;
+    speechSynthesis.speak(utterance);
+  };
 
   const playRecording = () => {
     if (playbackUrl) {
-      const audio = new Audio(playbackUrl)
-      audio.play()
+      const audio = new Audio(playbackUrl);
+      audio.play();
     }
-  }
+  };
 
   if (isAnalyzing) {
     return (
@@ -123,8 +123,13 @@ export const PronunciationFeedback: React.FC<PronunciationFeedbackProps> = ({
           }
 
           @keyframes wave {
-            0%, 100% { height: 20px; }
-            50% { height: 60px; }
+            0%,
+            100% {
+              height: 20px;
+            }
+            50% {
+              height: 60px;
+            }
           }
 
           .analyzing-animation h3 {
@@ -137,7 +142,7 @@ export const PronunciationFeedback: React.FC<PronunciationFeedbackProps> = ({
           }
         `}</style>
       </div>
-    )
+    );
   }
 
   if (feedback) {
@@ -270,19 +275,22 @@ export const PronunciationFeedback: React.FC<PronunciationFeedbackProps> = ({
             margin-bottom: 2rem;
           }
 
-          .target-phrase, .your-pronunciation {
+          .target-phrase,
+          .your-pronunciation {
             background: #f8fafc;
             padding: 1.5rem;
             border-radius: 0.75rem;
           }
 
-          .target-phrase h4, .your-pronunciation h4 {
+          .target-phrase h4,
+          .your-pronunciation h4 {
             color: #2d3748;
             margin-bottom: 0.5rem;
             font-size: 1rem;
           }
 
-          .target-phrase p, .your-pronunciation p {
+          .target-phrase p,
+          .your-pronunciation p {
             color: #4a5568;
             font-size: 1.1rem;
             margin-bottom: 1rem;
@@ -371,7 +379,7 @@ export const PronunciationFeedback: React.FC<PronunciationFeedbackProps> = ({
           }
         `}</style>
       </div>
-    )
+    );
   }
 
   return (
@@ -445,7 +453,8 @@ export const PronunciationFeedback: React.FC<PronunciationFeedbackProps> = ({
           margin-bottom: 2rem;
         }
 
-        .english-phrase, .spanish-phrase {
+        .english-phrase,
+        .spanish-phrase {
           background: #f8fafc;
           padding: 1.5rem;
           border-radius: 0.75rem;
@@ -456,13 +465,15 @@ export const PronunciationFeedback: React.FC<PronunciationFeedbackProps> = ({
           border-left: 4px solid #38b2ac;
         }
 
-        .english-phrase h4, .spanish-phrase h4 {
+        .english-phrase h4,
+        .spanish-phrase h4 {
           color: #2d3748;
           margin-bottom: 0.5rem;
           font-size: 1rem;
         }
 
-        .english-phrase p, .spanish-phrase p {
+        .english-phrase p,
+        .spanish-phrase p {
           color: #4a5568;
           font-size: 1.2rem;
           margin-bottom: 1rem;
@@ -542,21 +553,21 @@ export const PronunciationFeedback: React.FC<PronunciationFeedbackProps> = ({
         }
       `}</style>
     </div>
-  )
-}
+  );
+};
 
 interface PronunciationFeedback {
-  overallScore: number
-  accuracy: number
-  fluency: number
-  pronunciation: number
-  transcription: string
-  tips: string[]
+  overallScore: number;
+  accuracy: number;
+  fluency: number;
+  pronunciation: number;
+  transcription: string;
+  tips: string[];
 }
 
 function generateMockFeedback(spanishPhrase: string): PronunciationFeedback {
-  const baseScore = 70 + Math.random() * 25 // 70-95 range
-  
+  const baseScore = 70 + Math.random() * 25; // 70-95 range
+
   return {
     overallScore: Math.round(baseScore),
     accuracy: Math.round(baseScore + Math.random() * 10 - 5),
@@ -566,7 +577,7 @@ function generateMockFeedback(spanishPhrase: string): PronunciationFeedback {
     tips: [
       "Focus on rolling your R's more clearly",
       "Try to emphasize the correct syllables",
-      "Practice the vowel sounds - they're more distinct in Spanish"
-    ]
-  }
+      "Practice the vowel sounds - they're more distinct in Spanish",
+    ],
+  };
 }

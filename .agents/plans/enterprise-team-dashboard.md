@@ -65,15 +65,17 @@ Develop an enterprise-grade management layer on top of MirrorLingo's personalize
 ### Patterns to Follow
 
 **Multi-Tenant Service Pattern:**
+
 ```typescript
 // Extend existing service patterns with tenant isolation
 export class EnterpriseService {
-  static async getTeamAnalytics(organizationId: string, teamId?: string): Promise<TeamAnalytics>
-  static async enforceDataIsolation(userId: string, organizationId: string): Promise<boolean>
+  static async getTeamAnalytics(organizationId: string, teamId?: string): Promise<TeamAnalytics>;
+  static async enforceDataIsolation(userId: string, organizationId: string): Promise<boolean>;
 }
 ```
 
 **Admin Dashboard Pattern:**
+
 ```typescript
 // Follow AnalyticsDashboard.tsx structure with enterprise features
 export const EnterpriseAdminDashboard: React.FC<AdminDashboardProps> = ({
@@ -84,12 +86,13 @@ export const EnterpriseAdminDashboard: React.FC<AdminDashboardProps> = ({
 ```
 
 **SSO Integration Pattern:**
+
 ```typescript
 // Implement enterprise authentication
 interface SSOConfig {
-  provider: 'SAML' | 'OIDC' | 'ActiveDirectory'
-  endpoint: string
-  organizationId: string
+  provider: "SAML" | "OIDC" | "ActiveDirectory";
+  endpoint: string;
+  organizationId: string;
 }
 ```
 
@@ -102,6 +105,7 @@ interface SSOConfig {
 Set up enterprise architecture and data isolation
 
 **Tasks:**
+
 - Design multi-tenant database schema with organization isolation
 - Implement SSO integration with major enterprise providers
 - Create organization management and admin role system
@@ -112,6 +116,7 @@ Set up enterprise architecture and data isolation
 Build comprehensive administrative interface
 
 **Tasks:**
+
 - Create enterprise admin dashboard with team overview
 - Implement user management and role assignment
 - Build team analytics and progress reporting
@@ -122,6 +127,7 @@ Build comprehensive administrative interface
 Add enterprise learning management capabilities
 
 **Tasks:**
+
 - Implement custom learning path creation and assignment
 - Create team-based learning goals and tracking
 - Add integration with existing LMS systems
@@ -132,6 +138,7 @@ Add enterprise learning management capabilities
 Add enterprise-specific advanced capabilities
 
 **Tasks:**
+
 - Implement advanced analytics and ROI measurement
 - Create white-label customization options
 - Add API access for enterprise integrations
@@ -323,24 +330,28 @@ curl -X POST localhost:3001/auth/sso/saml -d '{"assertion":"saml_token"}'
 ## NOTES
 
 **Multi-Tenancy Strategy:**
+
 - Use organization ID as partition key for complete data isolation
 - Implement tenant-aware middleware for all API endpoints
 - Design for horizontal scaling with tenant-specific resources
 - Ensure backup and disaster recovery maintains tenant isolation
 
 **Enterprise Security:**
+
 - Implement role-based access control (RBAC) with fine-grained permissions
 - Add audit logging for all administrative actions
 - Ensure compliance with enterprise security standards (SOC 2, ISO 27001)
 - Implement data encryption at rest and in transit
 
 **Scalability Considerations:**
+
 - Design for organizations with 10,000+ employees
 - Implement efficient querying for large team analytics
 - Use caching strategies for frequently accessed enterprise data
 - Plan for multi-region deployment for global organizations
 
 **Integration Strategy:**
+
 - Provide REST APIs for integration with existing LMS systems
 - Support SCIM for automated user provisioning
 - Implement webhooks for real-time progress notifications

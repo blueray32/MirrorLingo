@@ -50,25 +50,30 @@ MirrorLingo/
 ## Key Files
 
 ### Configuration
+
 - `package.json` - Root workspace with unified scripts
 - `jest.config.js` - Centralized test configuration
 - `.gitignore` - Proper exclusion of build artifacts
 
 ### Frontend (Next.js + TypeScript)
+
 - `frontend/src/pages/index.tsx` - Main application page
 - `frontend/src/components/` - Reusable UI components
 - `frontend/src/hooks/` - API integration hooks
 
 ### Backend (AWS Lambda + TypeScript)
+
 - `backend/src/handlers/` - API endpoint handlers
 - `backend/src/services/` - Core business logic
 - `backend/src/models/` - Data models and validation
 
 ### Infrastructure
+
 - `infrastructure/template.yaml` - AWS SAM template
 - `infrastructure/scripts/` - Deployment automation
 
 ### Testing
+
 - `tests/setup/aws-mocks.ts` - AWS service mocks
 - `tests/unit/` - Component and function tests
 - `tests/integration/` - API endpoint tests

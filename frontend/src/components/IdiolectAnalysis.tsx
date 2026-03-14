@@ -1,12 +1,12 @@
-import React from 'react';
-import { 
-  IdiolectProfile, 
-  Phrase, 
-  getToneDisplayName, 
-  getFormalityDisplayName, 
+import React from "react";
+import {
+  IdiolectProfile,
+  Phrase,
+  getToneDisplayName,
+  getFormalityDisplayName,
   getIntentDisplayName,
-  getPatternDisplayName 
-} from '../types/phrases';
+  getPatternDisplayName,
+} from "../types/phrases";
 
 interface IdiolectAnalysisProps {
   phrases: Phrase[];
@@ -14,10 +14,10 @@ interface IdiolectAnalysisProps {
   isLoading?: boolean;
 }
 
-export const IdiolectAnalysis: React.FC<IdiolectAnalysisProps> = ({ 
-  phrases, 
-  profile, 
-  isLoading = false 
+export const IdiolectAnalysis: React.FC<IdiolectAnalysisProps> = ({
+  phrases,
+  profile,
+  isLoading = false,
 }) => {
   if (isLoading) {
     return (
@@ -47,8 +47,12 @@ export const IdiolectAnalysis: React.FC<IdiolectAnalysisProps> = ({
             margin: 0 auto 1rem;
           }
           @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+              transform: rotate(0deg);
+            }
+            100% {
+              transform: rotate(360deg);
+            }
           }
         `}</style>
       </div>
@@ -59,16 +63,21 @@ export const IdiolectAnalysis: React.FC<IdiolectAnalysisProps> = ({
     return null;
   }
 
-  const intentCounts = phrases.reduce((acc, phrase) => {
-    acc[phrase.intent] = (acc[phrase.intent] || 0) + 1;
-    return acc;
-  }, {} as Record<string, number>);
+  const intentCounts = phrases.reduce(
+    (acc, phrase) => {
+      acc[phrase.intent] = (acc[phrase.intent] || 0) + 1;
+      return acc;
+    },
+    {} as Record<string, number>,
+  );
 
   return (
     <div className="analysis-container">
       <div className="analysis-header">
         <h2>Your Speaking Style Analysis</h2>
-        <p>Based on {phrases.length} phrase{phrases.length !== 1 ? 's' : ''}</p>
+        <p>
+          Based on {phrases.length} phrase{phrases.length !== 1 ? "s" : ""}
+        </p>
       </div>
 
       <div className="analysis-grid">
@@ -78,21 +87,15 @@ export const IdiolectAnalysis: React.FC<IdiolectAnalysisProps> = ({
           <div className="style-metrics">
             <div className="metric">
               <span className="metric-label">Tone:</span>
-              <span className="metric-value tone-badge">
-                {profile.tone}
-              </span>
+              <span className="metric-value tone-badge">{profile.tone}</span>
             </div>
             <div className="metric">
               <span className="metric-label">Formality:</span>
-              <span className="metric-value formality-badge">
-                {profile.formality}
-              </span>
+              <span className="metric-value formality-badge">{profile.formality}</span>
             </div>
             <div className="metric">
               <span className="metric-label">Confidence:</span>
-              <span className="metric-value">
-                {Math.round(profile.confidence * 100)}%
-              </span>
+              <span className="metric-value">{Math.round(profile.confidence * 100)}%</span>
             </div>
           </div>
         </div>
@@ -104,12 +107,8 @@ export const IdiolectAnalysis: React.FC<IdiolectAnalysisProps> = ({
             {profile.patterns.slice(0, 3).map((pattern, index) => (
               <div key={index} className="pattern-item">
                 <div className="pattern-header">
-                  <span className="pattern-name">
-                    Pattern {index + 1}
-                  </span>
-                  <span className="pattern-frequency">
-                    High
-                  </span>
+                  <span className="pattern-name">Pattern {index + 1}</span>
+                  <span className="pattern-frequency">High</span>
                 </div>
                 <p className="pattern-description">{pattern}</p>
               </div>
@@ -121,13 +120,13 @@ export const IdiolectAnalysis: React.FC<IdiolectAnalysisProps> = ({
         <div className="analysis-card">
           <h3>Topics You Talk About</h3>
           <div className="intent-distribution">
-            {Object.entries(intentCounts)
-              .sort(([,a], [,b]) => b - a)
+            {[...Object.entries(intentCounts)]
+              .sort(([, a]: [string, number], [, b]: [string, number]) => b - a)
               .slice(0, 4)
-              .map(([intent, count]) => (
+              .map(([intent, count]: [string, number]) => (
                 <div key={intent} className="intent-item">
                   <div className="intent-bar">
-                    <div 
+                    <div
                       className="intent-fill"
                       style={{ width: `${(count / phrases.length) * 100}%` }}
                     ></div>
@@ -149,9 +148,7 @@ export const IdiolectAnalysis: React.FC<IdiolectAnalysisProps> = ({
               <div key={phrase.id} className="phrase-item">
                 <div className="phrase-text">"{phrase.text}"</div>
                 <div className="phrase-meta">
-                  <span className={`intent-tag intent-${phrase.intent}`}>
-                    {phrase.intent}
-                  </span>
+                  <span className={`intent-tag intent-${phrase.intent}`}>{phrase.intent}</span>
                 </div>
               </div>
             ))}
@@ -222,7 +219,8 @@ export const IdiolectAnalysis: React.FC<IdiolectAnalysisProps> = ({
           color: #2d3748;
         }
 
-        .tone-badge, .formality-badge {
+        .tone-badge,
+        .formality-badge {
           background-color: #ebf8ff;
           color: #2b6cb0;
           padding: 0.25rem 0.75rem;
@@ -354,19 +352,40 @@ export const IdiolectAnalysis: React.FC<IdiolectAnalysisProps> = ({
           font-weight: 500;
         }
 
-        .intent-work { background-color: #ebf8ff; color: #2b6cb0; }
-        .intent-family { background-color: #f0fff4; color: #22543d; }
-        .intent-errands { background-color: #fef5e7; color: #c05621; }
-        .intent-social { background-color: #fdf2f8; color: #97266d; }
-        .intent-casual { background-color: #f0f9ff; color: #0369a1; }
-        .intent-formal { background-color: #f8fafc; color: #475569; }
-        .intent-other { background-color: #f1f5f9; color: #64748b; }
+        .intent-work {
+          background-color: #ebf8ff;
+          color: #2b6cb0;
+        }
+        .intent-family {
+          background-color: #f0fff4;
+          color: #22543d;
+        }
+        .intent-errands {
+          background-color: #fef5e7;
+          color: #c05621;
+        }
+        .intent-social {
+          background-color: #fdf2f8;
+          color: #97266d;
+        }
+        .intent-casual {
+          background-color: #f0f9ff;
+          color: #0369a1;
+        }
+        .intent-formal {
+          background-color: #f8fafc;
+          color: #475569;
+        }
+        .intent-other {
+          background-color: #f1f5f9;
+          color: #64748b;
+        }
 
         @media (max-width: 768px) {
           .analysis-grid {
             grid-template-columns: 1fr;
           }
-          
+
           .analysis-container {
             padding: 1rem;
           }

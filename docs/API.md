@@ -1,11 +1,14 @@
 # API Documentation
 
 ## Base URL
+
 - **Development**: `http://localhost:3000/api`
 - **Production**: `https://your-api-gateway-url.amazonaws.com`
 
 ## Authentication
+
 All endpoints require user authentication via AWS Cognito:
+
 ```
 Headers:
   Authorization: Bearer <jwt-token>
@@ -15,19 +18,19 @@ Headers:
 ## Endpoints
 
 ### POST /phrases
+
 Analyze user phrases and generate idiolect profile.
 
 **Request:**
+
 ```json
 {
-  "phrases": [
-    "Could you take a look at this?",
-    "No worries, take your time"
-  ]
+  "phrases": ["Could you take a look at this?", "No worries, take your time"]
 }
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -58,9 +61,11 @@ Analyze user phrases and generate idiolect profile.
 ```
 
 ### GET /phrases
+
 Retrieve user's phrases and profile.
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -72,9 +77,11 @@ Retrieve user's phrases and profile.
 ```
 
 ### POST /translations
+
 Generate Spanish translations for phrases.
 
 **Request:**
+
 ```json
 {
   "phraseIds": ["phrase-123", "phrase-456"]
@@ -82,6 +89,7 @@ Generate Spanish translations for phrases.
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -101,15 +109,18 @@ Generate Spanish translations for phrases.
 ```
 
 ### POST /audio
+
 Process audio recording for transcription and analysis.
 
 **Request:**
+
 ```
 Content-Type: multipart/form-data
 audio: <audio-file>
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -121,9 +132,11 @@ audio: <audio-file>
 ```
 
 ### GET /audio/{jobId}
+
 Get transcription results.
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -140,9 +153,11 @@ Get transcription results.
 ```
 
 ### POST /conversation
+
 Start AI conversation practice.
 
 **Request:**
+
 ```json
 {
   "topic": "daily_life",
@@ -152,6 +167,7 @@ Start AI conversation practice.
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -169,6 +185,7 @@ Start AI conversation practice.
 ## Error Responses
 
 All endpoints return errors in this format:
+
 ```json
 {
   "success": false,
@@ -178,6 +195,7 @@ All endpoints return errors in this format:
 ```
 
 **Common Error Codes:**
+
 - `UNAUTHORIZED` (401) - Invalid or missing authentication
 - `VALIDATION_ERROR` (400) - Invalid request data
 - `RATE_LIMITED` (429) - Too many requests

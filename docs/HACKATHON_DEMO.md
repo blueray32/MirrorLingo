@@ -5,6 +5,7 @@
 **Instant Demo:** `cd frontend && npm run dev` → http://localhost:3000
 
 **Features to Test:**
+
 1. 🎤 **Voice Recording** → Record "Could you take a look at this?"
 2. 🧠 **AI Analysis** → Watch real-time pattern detection (2 seconds)
 3. 🇪🇸 **Spanish Generation** → See personalized translations
@@ -30,32 +31,38 @@ cd frontend && npm run dev
 ## 🏆 **Hackathon Achievements**
 
 ### **Application Quality (40/40)**
+
 - ✅ **Complete Functionality**: Voice → AI → Spanish → Practice → Analytics
 - ✅ **Real-World Value**: Solves personalization gap for 12M+ Spanish learners
 - ✅ **Code Excellence**: Zero TypeScript errors, comprehensive testing
 
 ### **Kiro CLI Usage (20/20)**
+
 - ✅ **Systematic Development**: Spec-driven with `@plan-feature` and `@execute`
 - ✅ **Custom Workflows**: 11 development prompts for structured building
 - ✅ **Best Practices**: AI-assisted planning and implementation
 
 ### **Documentation (20/20)**
+
 - ✅ **Complete Setup**: One-command demo (`npm run dev`)
 - ✅ **Architecture Clarity**: Comprehensive technical documentation
 - ✅ **Process Transparency**: Complete development workflow documented
 
 ### **Innovation (15/15)**
+
 - ✅ **Novel Approach**: First app to preserve speaking personality in translations
 - ✅ **Technical Creativity**: Voice + AI + Spaced Repetition + PWA
 - ✅ **Market Differentiation**: Idiolect-driven personalization
 
 ### **Presentation (5/5)**
+
 - ✅ **Professional Demo**: Instant setup with compelling user flow
 - ✅ **Clear Value**: "You don't just learn Spanish – you learn YOUR Spanish"
 
 ## 🎮 **Judge Experience**
 
 **2-minute evaluation:**
+
 1. Run `npm run dev` in frontend folder
 2. Visit http://localhost:3000
 3. Test complete workflow: Voice → Analysis → Spanish → **AI Conversation** → Practice
@@ -64,6 +71,7 @@ cd frontend && npm run dev
 6. View analytics dashboard and PWA installation
 
 **Key validation points:**
+
 - Personalized translations adapt to speaking style
 - Functional spaced repetition with SM-2 algorithm
 - Real voice processing with speech metrics

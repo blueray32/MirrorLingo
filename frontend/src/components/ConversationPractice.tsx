@@ -1,15 +1,19 @@
-import React, { useState, useRef, useCallback } from 'react'
-import { ConversationPracticeProps, ConversationTopic, getTopicDisplayName } from '../types/conversation'
-import { useConversationApi } from '../hooks/useConversationApi'
+import React, { useState, useRef, useCallback } from "react";
+import { useConversationApi } from "../hooks/useConversationApi";
+import {
+  ConversationPracticeProps,
+  ConversationTopic,
+  getTopicDisplayName,
+} from "../types/conversation";
 
 export const ConversationPractice: React.FC<ConversationPracticeProps> = ({
   userProfile,
-  onSessionComplete
+  onSessionComplete,
 }) => {
-  const [selectedTopic, setSelectedTopic] = useState<ConversationTopic | null>(null)
-  const [isRecording, setIsRecording] = useState(false)
-  const [currentMessage, setCurrentMessage] = useState('')
-  
+  const [selectedTopic, setSelectedTopic] = useState<ConversationTopic | null>(null);
+  const [isRecording, setIsRecording] = useState(false);
+  const [currentMessage, setCurrentMessage] = useState("");
+
   const {
     isProcessing,
     currentSession,
@@ -18,81 +22,83 @@ export const ConversationPractice: React.FC<ConversationPracticeProps> = ({
     startConversation,
     sendMessage,
     endConversation,
-    clearError
-  } = useConversationApi()
+    clearError,
+  } = useConversationApi();
 
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null)
-  const messagesEndRef = useRef<HTMLDivElement>(null)
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const handleStartConversation = async (topic: ConversationTopic) => {
-    setSelectedTopic(topic)
-    const success = await startConversation(topic)
+    setSelectedTopic(topic);
+    const success = await startConversation(topic);
     if (success) {
-      scrollToBottom()
+      scrollToBottom();
     }
-  }
+  };
 
   const handleSendTextMessage = async () => {
-    if (!currentMessage.trim()) return
-    
-    const success = await sendMessage(currentMessage)
-    if (success) {
-      setCurrentMessage('')
-      scrollToBottom()
+    if (!currentMessage.trim()) {
+      return;
     }
-  }
+
+    const success = await sendMessage(currentMessage);
+    if (success) {
+      setCurrentMessage("");
+      scrollToBottom();
+    }
+  };
 
   const handleStartRecording = async () => {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-      mediaRecorderRef.current = new MediaRecorder(stream)
-      
-      const chunks: Blob[] = []
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      mediaRecorderRef.current = new MediaRecorder(stream);
+
+      const chunks: Blob[] = [];
       mediaRecorderRef.current.ondataavailable = (event) => {
-        chunks.push(event.data)
-      }
+        chunks.push(event.data);
+      };
 
       mediaRecorderRef.current.onstop = async () => {
-        const audioBlob = new Blob(chunks, { type: 'audio/webm' })
+        const audioBlob = new Blob(chunks, { type: "audio/webm" });
         // For demo, we'll use a placeholder message
-        await sendMessage('Mensaje de voz grabado', audioBlob)
-        stream.getTracks().forEach(track => track.stop())
-        scrollToBottom()
-      }
+        await sendMessage("Mensaje de voz grabado", audioBlob);
+        stream.getTracks().forEach((track) => track.stop());
+        scrollToBottom();
+      };
 
-      mediaRecorderRef.current.start()
-      setIsRecording(true)
+      mediaRecorderRef.current.start();
+      setIsRecording(true);
     } catch (error) {
-      console.error('Error starting recording:', error)
+      console.error("Error starting recording:", error);
     }
-  }
+  };
 
   const handleStopRecording = () => {
     if (mediaRecorderRef.current && isRecording) {
-      mediaRecorderRef.current.stop()
-      setIsRecording(false)
+      mediaRecorderRef.current.stop();
+      setIsRecording(false);
     }
-  }
+  };
 
   const handleEndConversation = async () => {
     if (currentSession) {
-      await endConversation()
-      onSessionComplete(currentSession)
+      await endConversation();
+      onSessionComplete(currentSession);
     }
-  }
+  };
 
   const scrollToBottom = () => {
     setTimeout(() => {
-      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
-    }, 100)
-  }
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }, 100);
+  };
 
   const playTextToSpeech = (text: string) => {
-    const utterance = new SpeechSynthesisUtterance(text)
-    utterance.lang = 'es-ES'
-    utterance.rate = 0.8
-    speechSynthesis.speak(utterance)
-  }
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "es-ES";
+    utterance.rate = 0.8;
+    speechSynthesis.speak(utterance);
+  };
 
   if (!currentSession) {
     return (
@@ -100,9 +106,9 @@ export const ConversationPractice: React.FC<ConversationPracticeProps> = ({
         <div className="topic-selection">
           <h2>🗣️ Práctica de Conversación</h2>
           <p>Elige un tema para comenzar tu conversación en español</p>
-          
+
           <div className="topics-grid">
-            {Object.values(ConversationTopic).map(topic => (
+            {Object.values(ConversationTopic).map((topic) => (
               <button
                 key={topic}
                 onClick={() => handleStartConversation(topic)}
@@ -180,25 +186,25 @@ export const ConversationPractice: React.FC<ConversationPracticeProps> = ({
           }
         `}</style>
       </div>
-    )
+    );
   }
 
   return (
     <div className="conversation-practice active">
       <div className="conversation-header">
-        <h3>Conversación: {selectedTopic ? getTopicDisplayName(selectedTopic) : 'Libre'}</h3>
+        <h3>Conversación: {selectedTopic ? getTopicDisplayName(selectedTopic) : "Libre"}</h3>
         <button onClick={handleEndConversation} className="end-btn">
           Terminar Conversación
         </button>
       </div>
 
       <div className="messages-container">
-        {messages.map(message => (
+        {messages.map((message) => (
           <div key={message.id} className={`message ${message.sender}`}>
             <div className="message-content">
               <p>{message.content}</p>
-              {message.sender === 'ai' && (
-                <button 
+              {message.sender === "ai" && (
+                <button
                   onClick={() => playTextToSpeech(message.content)}
                   className="play-audio-btn"
                 >
@@ -206,9 +212,7 @@ export const ConversationPractice: React.FC<ConversationPracticeProps> = ({
                 </button>
               )}
             </div>
-            <div className="message-time">
-              {message.timestamp.toLocaleTimeString()}
-            </div>
+            <div className="message-time">{message.timestamp.toLocaleTimeString()}</div>
           </div>
         ))}
         {isProcessing && (
@@ -231,11 +235,11 @@ export const ConversationPractice: React.FC<ConversationPracticeProps> = ({
             type="text"
             value={currentMessage}
             onChange={(e) => setCurrentMessage(e.target.value)}
-            onKeyPress={(e) => e.key === 'Enter' && handleSendTextMessage()}
+            onKeyPress={(e) => e.key === "Enter" && handleSendTextMessage()}
             placeholder="Escribe tu mensaje en español..."
             disabled={isProcessing}
           />
-          <button 
+          <button
             onClick={handleSendTextMessage}
             disabled={!currentMessage.trim() || isProcessing}
             className="send-btn"
@@ -246,18 +250,11 @@ export const ConversationPractice: React.FC<ConversationPracticeProps> = ({
 
         <div className="voice-input">
           {!isRecording ? (
-            <button 
-              onClick={handleStartRecording}
-              disabled={isProcessing}
-              className="record-btn"
-            >
+            <button onClick={handleStartRecording} disabled={isProcessing} className="record-btn">
               🎤 Grabar Voz
             </button>
           ) : (
-            <button 
-              onClick={handleStopRecording}
-              className="record-btn recording"
-            >
+            <button onClick={handleStopRecording} className="record-btn recording">
               ⏹️ Parar Grabación
             </button>
           )}
@@ -383,8 +380,14 @@ export const ConversationPractice: React.FC<ConversationPracticeProps> = ({
         }
 
         @keyframes typing {
-          0%, 60%, 100% { opacity: 0.3; }
-          30% { opacity: 1; }
+          0%,
+          60%,
+          100% {
+            opacity: 0.3;
+          }
+          30% {
+            opacity: 1;
+          }
         }
 
         .input-area {
@@ -437,9 +440,15 @@ export const ConversationPractice: React.FC<ConversationPracticeProps> = ({
         }
 
         @keyframes pulse {
-          0% { opacity: 1; }
-          50% { opacity: 0.7; }
-          100% { opacity: 1; }
+          0% {
+            opacity: 1;
+          }
+          50% {
+            opacity: 0.7;
+          }
+          100% {
+            opacity: 1;
+          }
         }
 
         @media (max-width: 768px) {
@@ -462,5 +471,5 @@ export const ConversationPractice: React.FC<ConversationPracticeProps> = ({
         }
       `}</style>
     </div>
-  )
-}
+  );
+};

@@ -1,6 +1,7 @@
 # 🚀 Option 3: Full AWS Stack Deployment
 
 ## ✅ **Build Status**
+
 - ✅ Backend build: **SUCCESS** (TypeScript compiled, files copied)
 - ✅ Frontend build: **SUCCESS** (23.3 kB optimized bundle)
 - ✅ AWS SAM CLI: **INSTALLED**
@@ -9,6 +10,7 @@
 ## 🔧 **Prerequisites Check**
 
 **Required for AWS deployment:**
+
 ```bash
 # 1. AWS credentials (required)
 aws configure
@@ -28,6 +30,7 @@ cd infrastructure/scripts
 ```
 
 **What this deploys:**
+
 - 🏗️ **Infrastructure**: DynamoDB, S3, Lambda, API Gateway, Cognito
 - 🔧 **Backend**: Serverless functions with AWS Transcribe + Bedrock
 - 🌐 **API**: RESTful endpoints with CORS
@@ -37,6 +40,7 @@ cd infrastructure/scripts
 
 **Deployment time:** ~10-15 minutes
 **Resources created:**
+
 - Lambda functions (3)
 - DynamoDB table
 - S3 bucket for audio
@@ -45,6 +49,7 @@ cd infrastructure/scripts
 - IAM roles and policies
 
 **Outputs:**
+
 - API URL for frontend integration
 - User Pool ID for authentication
 - CloudFormation stack details
@@ -52,6 +57,7 @@ cd infrastructure/scripts
 ## 🎯 **Alternative: Demo Mode**
 
 **For immediate hackathon demo:**
+
 ```bash
 # Perfect for judges - works instantly
 cd frontend && npm run dev
@@ -59,6 +65,7 @@ cd frontend && npm run dev
 ```
 
 **Why demo mode is great:**
+
 - ✅ **Instant access** (no AWS setup needed)
 - ✅ **Full functionality** (enhanced mock APIs)
 - ✅ **Professional quality** (same UI/UX as production)

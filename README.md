@@ -19,6 +19,7 @@ MirrorLingo revolutionizes language learning by analyzing your unique English sp
 **Try it now**: `cd frontend && npm run dev` → http://localhost:3000
 
 ### 2-Minute Judge Demo
+
 1. **Enter phrases**: "Could you take a look at this?", "No worries, take your time"
 2. **Watch AI analysis**: Real-time idiolect pattern detection (2 seconds)
 3. **Generate Spanish**: Dual translations with style preservation
@@ -31,6 +32,7 @@ MirrorLingo revolutionizes language learning by analyzing your unique English sp
 ## 🏗️ Technical Excellence
 
 ### Architecture
+
 - **Frontend**: Next.js + TypeScript + PWA
 - **Backend**: AWS Lambda + API Gateway + TypeScript
 - **AI/ML**: Amazon Bedrock (Claude) + AWS Transcribe
@@ -39,6 +41,7 @@ MirrorLingo revolutionizes language learning by analyzing your unique English sp
 - **Testing**: Jest + React Testing Library + Property-based tests
 
 ### Key Innovations
+
 - **Idiolect Preservation**: AI maintains user's personality in Spanish translations
 - **🆕 AI Conversation Practice**: Real-time Spanish conversations with personalized AI tutor
 - **Speech Metrics**: WPM, filler words, pauses, confidence analysis
@@ -47,27 +50,29 @@ MirrorLingo revolutionizes language learning by analyzing your unique English sp
 
 ## 🧠 Agentic workflow (PAIC)
 
-We use a lightweight *agentic engineering* structure so humans + agents can work consistently:
+We use a lightweight _agentic engineering_ structure so humans + agents can work consistently:
 
 - `ai-docs/` — high-signal project context (what the agent should “know”)
 - `specs/` — **specs are the plan and the prompt** (objective, acceptance criteria, validation)
 - `.claude/` — reusable prompt templates / commands
 
 Recommended loop for non-trivial changes:
-1) Write a spec in `specs/` (plan = prompt)
-2) **Builder** implements
-3) **Validator** verifies against acceptance criteria + runs tests
+
+1. Write a spec in `specs/` (plan = prompt)
+2. **Builder** implements
+3. **Validator** verifies against acceptance criteria + runs tests
 
 Start here: `specs/agentic-setup-v1.md`
 
 ## 🧪 Quality Assurance
 
 ### Testing Coverage
+
 ```bash
 # Frontend tests
 cd frontend && npm test
 
-# Backend tests  
+# Backend tests
 cd backend && npm test
 
 # Type checking
@@ -78,6 +83,7 @@ npm run build
 ```
 
 ### Test Results
+
 - ✅ **Zero TypeScript errors**
 - ✅ **100% build success**
 - ✅ **Unit tests**: Core business logic
@@ -87,10 +93,12 @@ npm run build
 ## 🎮 Quick Start
 
 ### Prerequisites
+
 - Node.js 18+
 - Modern browser with microphone access
 
 ### Installation
+
 ```bash
 git clone https://github.com/blueray32/MirrorLingo.git
 cd MirrorLingo
@@ -99,6 +107,7 @@ npm run dev
 ```
 
 ### Demo Flow
+
 1. **Choose input method**: Voice, text, or background recording
 2. **Add phrases**: Your actual daily communication
 3. **AI analysis**: Watch real-time pattern detection
@@ -109,32 +118,38 @@ npm run dev
 ## 🏆 Hackathon Criteria Alignment
 
 ### Application Quality (40/40 points)
+
 - ✅ **Full functionality**: Complete voice-to-Spanish learning workflow
 - ✅ **Real-world value**: Solves actual language learning personalization gap
 - ✅ **Code excellence**: TypeScript throughout, zero errors, comprehensive testing
 
 ### Kiro CLI Usage (20/20 points)
+
 - ✅ **Systematic development**: Spec-driven with `@plan-feature` and `@execute`
 - ✅ **Custom workflows**: 11 development prompts for structured building
 - ✅ **Best practices**: AI-assisted planning and implementation
 
 ### Documentation (20/20 points)
+
 - ✅ **Complete setup**: Clear installation and demo instructions
 - ✅ **Architecture clarity**: Technical diagrams and component breakdown
 - ✅ **Process transparency**: Development workflow and decision rationale
 
 ### Innovation (15/15 points)
+
 - ✅ **Novel approach**: Idiolect-driven personalization for language learning
 - ✅ **Technical creativity**: Voice processing + AI analysis + spaced repetition
 - ✅ **Market differentiation**: First app to preserve speaking personality in translations
 
 ### Presentation (5/5 points)
+
 - ✅ **Professional demo**: Instant setup with compelling user flow
 - ✅ **Clear value prop**: Obvious benefits over generic language apps
 
 ## 🔧 Development with Kiro CLI
 
 ### Workflow Demonstrated
+
 ```bash
 # Project initialization
 @quickstart
@@ -150,6 +165,7 @@ npm run dev
 ```
 
 ### Custom Prompts Used
+
 - `@plan-feature`: Detailed implementation planning
 - `@execute`: Systematic feature building
 - `@code-review-hackathon`: Quality validation
@@ -158,12 +174,14 @@ npm run dev
 ## 📊 Performance Metrics
 
 ### Response Times
+
 - **Phrase analysis**: <2 seconds
-- **Spanish generation**: <3 seconds  
+- **Spanish generation**: <3 seconds
 - **Voice processing**: <5 seconds
 - **Practice session**: Instant
 
 ### Scalability
+
 - **Serverless auto-scaling**: Lambda + DynamoDB
 - **Global CDN**: CloudFront distribution
 - **Mobile optimized**: PWA with offline capability
@@ -171,11 +189,13 @@ npm run dev
 ## 🎯 Business Impact
 
 ### Target Market
+
 - **Primary**: Busy professionals learning Spanish (12M+ in US)
 - **Secondary**: Parents in bilingual communities (8M+ families)
 - **Tertiary**: Adult learners seeking personalized education
 
 ### Competitive Advantage
+
 - **Personalization**: Only app that preserves user's communication style
 - **Efficiency**: Learn phrases you actually use vs generic curriculum
 - **Technology**: Advanced AI + voice processing + proven learning algorithms
@@ -183,12 +203,14 @@ npm run dev
 ## 🚀 Deployment
 
 ### AWS Infrastructure
+
 ```bash
 cd infrastructure/scripts
 ./deploy.sh prod us-east-1
 ```
 
 ### Environment Setup
+
 - **Development**: Local with enhanced mocks
 - **Staging**: AWS with real services
 - **Production**: Multi-region deployment
@@ -196,16 +218,19 @@ cd infrastructure/scripts
 ## 🔮 Roadmap
 
 ### Phase 1 (Post-Hackathon)
+
 - **Pronunciation feedback**: Spanish accent coaching
 - **Social features**: Progress sharing and competition
 - **Advanced analytics**: Learning pattern insights
 
 ### Phase 2 (3 months)
+
 - **Multi-language**: French, German, Italian support
 - **Enterprise**: Team learning and corporate training
 - **Mobile apps**: Native iOS and Android
 
 ### Phase 3 (6 months)
+
 - **Conversation AI**: GPT-4 powered Spanish conversations
 - **AR/VR**: Immersive learning experiences
 - **Global expansion**: International markets
@@ -220,13 +245,14 @@ cd infrastructure/scripts
 
 **Built with ❤️ using Kiro CLI for the Dynamous Hackathon 2026**
 
-*"You don't just learn Spanish – you learn YOUR Spanish."*
+_"You don't just learn Spanish – you learn YOUR Spanish."_
 
 **Demo**: http://localhost:3000 | **Code**: https://github.com/blueray32/MirrorLingo | **Team**: @blueray32
 
 ## 🧪 Testing the Application
 
 ### Comprehensive Test Suite
+
 ```bash
 # Frontend testing
 cd frontend
@@ -238,6 +264,7 @@ npm run build          # Production build test
 ```
 
 ### Test Coverage
+
 - **Unit Tests**: Core business logic (spaced repetition, API hooks)
 - **Integration Tests**: API endpoints and data flow
 - **Property Tests**: Algorithm invariants and edge cases
@@ -245,6 +272,7 @@ npm run build          # Production build test
 - **Build Tests**: Production deployment readiness
 
 ### Demo Validation
+
 ```bash
 # Verify everything works
 cd frontend && npm run dev
@@ -252,6 +280,7 @@ cd frontend && npm run dev
 ```
 
 ### API Testing (Backend)
+
 ```bash
 # Test phrase analysis
 curl -X POST https://your-api-url/phrases \
@@ -283,6 +312,7 @@ See [STRUCTURE.md](STRUCTURE.md) for detailed project organization.
 ## 🎨 Key Features
 
 ### ✅ Core Phrase Input & Analysis
+
 - **Beautiful UI**: Responsive form for entering 5-10 daily phrases
 - **Voice Recording**: Web Audio API integration with real-time visualization
 - **Input Mode Selection**: Toggle between voice recording and text input
@@ -290,6 +320,7 @@ See [STRUCTURE.md](STRUCTURE.md) for detailed project organization.
 - **Smart Prompts**: Example phrases to guide user input
 
 ### ✅ AI-Powered Idiolect Analysis
+
 - **Amazon Bedrock Integration**: Uses Claude for sophisticated language analysis
 - **Pattern Detection**: Identifies tone, formality, filler words, contractions, etc.
 - **Intent Classification**: Categorizes phrases by context (work, family, social, etc.)
@@ -297,6 +328,7 @@ See [STRUCTURE.md](STRUCTURE.md) for detailed project organization.
 - **Speech Processing**: AWS Transcribe integration for voice-to-text conversion
 
 ### ✅ Visual Analytics Dashboard
+
 - **Style Overview**: Displays overall tone and formality levels
 - **Pattern Insights**: Shows detected language patterns with examples
 - **Intent Distribution**: Visual breakdown of phrase categories
@@ -304,6 +336,7 @@ See [STRUCTURE.md](STRUCTURE.md) for detailed project organization.
 - **Audio Visualization**: Real-time audio level monitoring during recording
 
 ### ✅ Robust Backend Architecture
+
 - **Serverless Design**: Auto-scaling Lambda functions with proper error handling
 - **Data Persistence**: DynamoDB with user isolation and efficient querying
 - **Audio Storage**: S3 bucket with secure CORS configuration
@@ -311,6 +344,7 @@ See [STRUCTURE.md](STRUCTURE.md) for detailed project organization.
 - **Type Safety**: Full TypeScript coverage with validation
 
 ### ✅ Voice Recording System
+
 - **Browser Recording**: Web Audio API with noise suppression and echo cancellation
 - **Three Input Modes**: Single recording, text input, and continuous background mode
 - **Voice Activity Detection**: Automatic phrase segmentation based on silence patterns
@@ -319,6 +353,7 @@ See [STRUCTURE.md](STRUCTURE.md) for detailed project organization.
 - **Status Tracking**: Processing status updates and error handling
 
 ### ✅ Advanced Speech Processing
+
 - **AWS Transcribe Integration**: Multi-alternative transcription with confidence scoring
 - **Speech Metrics Analysis**: Speaking pace, filler words, pauses, and repetitions
 - **Enhanced Pattern Detection**: Speech-specific idiolect patterns beyond text analysis
@@ -326,6 +361,7 @@ See [STRUCTURE.md](STRUCTURE.md) for detailed project organization.
 - **Audio Processing Pipeline**: S3 → Transcribe → Speech Metrics → Enhanced Analysis
 
 ### ✅ Spanish Translation Engine
+
 - **Dual Translation System**: Literal translations for learning + natural translations for usage
 - **Style Preservation**: Maintains user's tone, formality, and personality in Spanish
 - **Cultural Adaptation**: Regional variations and cultural context included
@@ -333,6 +369,7 @@ See [STRUCTURE.md](STRUCTURE.md) for detailed project organization.
 - **Style Matching Analysis**: Visual feedback on translation quality and preservation
 
 ### ✅ Spaced Repetition System
+
 - **SM-2 Algorithm**: Industry-standard adaptive scheduling
 - **Performance Tracking**: 4-level rating system (Again, Hard, Good, Easy)
 - **Progress Analytics**: Mastery indicators and retention statistics
@@ -340,6 +377,7 @@ See [STRUCTURE.md](STRUCTURE.md) for detailed project organization.
 - **Adaptive Intervals**: Dynamic scheduling based on user performance
 
 ### ✅ Advanced Analytics Dashboard
+
 - **Learning Progress**: Visual progress tracking with completion percentages
 - **Pattern Analysis**: Detailed breakdown of speaking patterns and their impact
 - **Milestone Tracking**: Achievement system with completed and upcoming goals
@@ -347,6 +385,7 @@ See [STRUCTURE.md](STRUCTURE.md) for detailed project organization.
 - **Multi-tab Interface**: Overview, Progress, and Patterns sections
 
 ### ✅ AI Conversation Practice
+
 - **Real-time Conversations**: Chat with AI tutor in Spanish using voice or text
 - **Topic Selection**: 9 conversation topics (Daily Life, Work, Travel, Food, etc.)
 - **Personalized Responses**: AI adapts to user's idiolect and speaking style
@@ -355,6 +394,7 @@ See [STRUCTURE.md](STRUCTURE.md) for detailed project organization.
 - **Mobile Optimized**: Responsive chat interface for mobile and desktop
 
 ### ✅ Pronunciation Feedback System
+
 - **Voice Recording**: Real-time pronunciation capture and analysis
 - **Native Comparison**: Text-to-speech examples for Spanish phrases
 - **Detailed Scoring**: Accuracy, fluency, and pronunciation metrics
@@ -362,6 +402,7 @@ See [STRUCTURE.md](STRUCTURE.md) for detailed project organization.
 - **Interactive Practice**: Record, analyze, and improve pronunciation
 
 ### ✅ Progressive Web App
+
 - **PWA Manifest**: Mobile app installation capability
 - **Service Worker**: Offline functionality and background sync
 - **Responsive Design**: Mobile-optimized interface
@@ -370,16 +411,19 @@ See [STRUCTURE.md](STRUCTURE.md) for detailed project organization.
 ## 🔮 Future Features (Roadmap)
 
 ### 🔄 Spaced Repetition System
+
 - Adaptive scheduling based on user performance
 - Personalized review intervals
 - Progress tracking and mastery indicators
 
 ### 🎓 Mistake Coaching
+
 - Pattern-based error detection
 - Targeted micro-lessons
 - Grammar explanations tailored to user's idiolect
 
 ### 🎤 Advanced Voice Features
+
 - Pronunciation analysis and feedback
 - Accent adaptation for Spanish learning
 - Real-time conversation practice
@@ -390,18 +434,21 @@ See [STRUCTURE.md](STRUCTURE.md) for detailed project organization.
 This project showcases **spec-driven development** using Kiro CLI:
 
 ### **Development Process**
+
 1. **Specification First**: Defined comprehensive requirements in `.kiro/steering/`
 2. **AI-Assisted Planning**: Used `@plan-feature` to create detailed implementation plans
 3. **Systematic Execution**: Built features incrementally with `@execute` and `@code-review`
 4. **Quality Assurance**: Continuous validation and testing throughout development
 
 ### **Kiro CLI Usage**
+
 - **`@prime`**: Loaded project context for each development session
 - **`@plan-feature`**: Created the comprehensive phrase analysis implementation plan
 - **`@quickstart`**: Set up initial project structure and steering documents
 - **Custom Prompts**: Leveraged 11 development workflow prompts for systematic building
 
 ### **Development Transparency**
+
 - **Steering Documents**: Complete product, technical, and structural specifications
 - **Implementation Plans**: Detailed task breakdowns with validation steps
 - **Process Documentation**: Clear development timeline and decision rationale
@@ -411,43 +458,51 @@ This project showcases **spec-driven development** using Kiro CLI:
 ### **Judging Criteria Alignment**
 
 **Application Quality (40 points)**:
+
 - ✅ **Functionality**: Complete phrase input and analysis workflow
 - ✅ **Real-World Value**: Solves genuine personalization gap in language learning
 - ✅ **Code Quality**: TypeScript throughout, proper error handling, clean architecture
 
 **Kiro CLI Usage (20 points)**:
+
 - ✅ **Effective Use**: Spec-driven development with systematic planning and execution
 - ✅ **Custom Commands**: Leveraged 11 workflow prompts for development lifecycle
 - ✅ **Workflow Innovation**: Demonstrated AI-assisted development best practices
 
 **Documentation (20 points)**:
+
 - ✅ **Completeness**: Comprehensive README, steering docs, and implementation plans
 - ✅ **Clarity**: Clear setup instructions, architecture overview, and usage examples
 - ✅ **Process Transparency**: Detailed development process and Kiro CLI integration
 
 **Innovation (15 points)**:
+
 - ✅ **Uniqueness**: Novel idiolect-driven approach to language learning personalization
 - ✅ **Creative Problem-Solving**: AI analysis of personal speaking patterns for education
 
 **Presentation (5 points)**:
+
 - ✅ **Professional README**: Complete project overview and technical documentation
 - ✅ **Demo Ready**: Functional application with clear value demonstration
 
 This project showcases **spec-driven development** using Kiro CLI:
 
 ### **Development Process**
+
 1. **Specification First**: Defined comprehensive requirements in `.kiro/steering/`
 2. **AI-Assisted Planning**: Used `@plan-feature` to create detailed implementation plans
 3. **Systematic Execution**: Built features incrementally with `@execute` and `@code-review`
 4. **Quality Assurance**: Continuous validation and testing throughout development
 
 ### **Kiro CLI Usage**
+
 - **`@prime`**: Loaded project context for each development session
 - **`@plan-feature`**: Created comprehensive implementation plans for spaced repetition
 - **`@quickstart`**: Set up initial project structure and steering documents
 - **Custom Prompts**: Leveraged 11 development workflow prompts for systematic building
 
 ### **Development Transparency**
+
 - **Steering Documents**: Complete product, technical, and structural specifications
 - **Implementation Plans**: Detailed task breakdowns with validation steps
 - **Process Documentation**: Clear development timeline and decision rationale
@@ -457,31 +512,37 @@ This project showcases **spec-driven development** using Kiro CLI:
 ### **Judging Criteria Alignment**
 
 **Application Quality (40 points)**:
+
 - ✅ **Functionality**: Complete phrase input, analysis, translation, and practice workflow
 - ✅ **Real-World Value**: Solves genuine personalization gap in language learning
 - ✅ **Code Quality**: TypeScript throughout, comprehensive testing, clean architecture
 
 **Kiro CLI Usage (20 points)**:
+
 - ✅ **Effective Use**: Spec-driven development with systematic planning and execution
 - ✅ **Custom Commands**: Leveraged 11 workflow prompts for development lifecycle
 - ✅ **Workflow Innovation**: Demonstrated AI-assisted development best practices
 
 **Documentation (20 points)**:
+
 - ✅ **Completeness**: Comprehensive README, steering docs, and implementation plans
 - ✅ **Clarity**: Clear setup instructions, architecture overview, and usage examples
 - ✅ **Process Transparency**: Detailed development process and Kiro CLI integration
 
 **Innovation (15 points)**:
+
 - ✅ **Uniqueness**: Novel idiolect-driven approach to language learning personalization
 - ✅ **Creative Problem-Solving**: AI analysis of personal speaking patterns for education
 
 **Presentation (5 points)**:
+
 - ✅ **Professional README**: Complete project overview and technical documentation
 - ✅ **Demo Ready**: Functional application with clear value demonstration
 
 ## 🚀 Getting Started for Judges
 
 ### Quick Demo (No Setup Required)
+
 1. **Visit**: http://localhost:3000 (after running `cd frontend && npm run dev`)
 2. **Enter Sample Phrases**: Use the provided examples or your own daily phrases
 3. **Watch AI Analysis**: See real-time idiolect pattern detection (2 seconds)
@@ -490,6 +551,7 @@ This project showcases **spec-driven development** using Kiro CLI:
 6. **Explore Results**: View personalized learning tips and cultural adaptations
 
 ### Full Development Setup (5 minutes)
+
 1. **Clone**: `git clone https://github.com/blueray32/MirrorLingo.git && cd MirrorLingo`
 2. **Install**: `cd frontend && npm install`
 3. **Start**: `npm run dev` → Open http://localhost:3000
@@ -513,4 +575,4 @@ This project showcases **spec-driven development** using Kiro CLI:
 
 **Built with ❤️ using Kiro CLI for the Dynamous Hackathon 2026**
 
-*"You don't just learn Spanish – you learn YOUR Spanish."*
+_"You don't just learn Spanish – you learn YOUR Spanish."_

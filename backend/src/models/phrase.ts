@@ -57,38 +57,38 @@ export interface AnalysisResult {
 
 // Enums and Types
 export enum IntentCategory {
-  WORK = 'work',
-  FAMILY = 'family',
-  ERRANDS = 'errands',
-  SOCIAL = 'social',
-  CASUAL = 'casual',
-  FORMAL = 'formal',
-  OTHER = 'other'
+  WORK = "work",
+  FAMILY = "family",
+  ERRANDS = "errands",
+  SOCIAL = "social",
+  CASUAL = "casual",
+  FORMAL = "formal",
+  OTHER = "other",
 }
 
 export enum ToneLevel {
-  VERY_CASUAL = 'very_casual',
-  CASUAL = 'casual',
-  NEUTRAL = 'neutral',
-  POLITE = 'polite',
-  FORMAL = 'formal',
-  VERY_FORMAL = 'very_formal'
+  VERY_CASUAL = "very_casual",
+  CASUAL = "casual",
+  NEUTRAL = "neutral",
+  POLITE = "polite",
+  FORMAL = "formal",
+  VERY_FORMAL = "very_formal",
 }
 
 export enum FormalityLevel {
-  INFORMAL = 'informal',
-  SEMI_FORMAL = 'semi_formal',
-  FORMAL = 'formal'
+  INFORMAL = "informal",
+  SEMI_FORMAL = "semi_formal",
+  FORMAL = "formal",
 }
 
 export enum PatternType {
-  FILLER_WORDS = 'filler_words',
-  CONTRACTIONS = 'contractions',
-  POLITENESS_MARKERS = 'politeness_markers',
-  QUESTION_STYLE = 'question_style',
-  SENTENCE_LENGTH = 'sentence_length',
-  VOCABULARY_LEVEL = 'vocabulary_level',
-  SLANG_USAGE = 'slang_usage'
+  FILLER_WORDS = "filler_words",
+  CONTRACTIONS = "contractions",
+  POLITENESS_MARKERS = "politeness_markers",
+  QUESTION_STYLE = "question_style",
+  SENTENCE_LENGTH = "sentence_length",
+  VOCABULARY_LEVEL = "vocabulary_level",
+  SLANG_USAGE = "slang_usage",
 }
 
 // API Request/Response Types
@@ -122,21 +122,21 @@ export const validatePhrase = (text: string): boolean => {
 
 export const validatePhrases = (phrases: string[]): { valid: boolean; errors: string[] } => {
   const errors: string[] = [];
-  
+
   if (!Array.isArray(phrases)) {
-    errors.push('Phrases must be an array');
+    errors.push("Phrases must be an array");
     return { valid: false, errors };
   }
-  
+
   if (phrases.length < 1 || phrases.length > 10) {
-    errors.push('Must provide between 1 and 10 phrases');
+    errors.push("Must provide between 1 and 10 phrases");
   }
-  
+
   phrases.forEach((phrase, index) => {
     if (!validatePhrase(phrase)) {
       errors.push(`Phrase ${index + 1} is invalid (empty or too long)`);
     }
   });
-  
+
   return { valid: errors.length === 0, errors };
 };

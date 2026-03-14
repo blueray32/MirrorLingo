@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback, useEffect } from 'react';
+import React, { useState, useRef, useCallback, useEffect } from "react";
 
 interface BackgroundRecorderProps {
   onPhraseDetected: (phrase: string, confidence: number) => void;
@@ -7,7 +7,7 @@ interface BackgroundRecorderProps {
 
 export const BackgroundRecorder: React.FC<BackgroundRecorderProps> = ({
   onPhraseDetected,
-  isActive
+  isActive,
 }) => {
   const [isListening, setIsListening] = useState(false);
   const [audioLevel, setAudioLevel] = useState(0);
@@ -27,12 +27,12 @@ export const BackgroundRecorder: React.FC<BackgroundRecorderProps> = ({
 
   const startListening = useCallback(async () => {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ 
-        audio: { 
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
           echoCancellation: true,
           noiseSuppression: true,
-          sampleRate: 44100
-        } 
+          sampleRate: 44100,
+        },
       });
 
       // Set up audio context for voice activity detection
@@ -44,7 +44,7 @@ export const BackgroundRecorder: React.FC<BackgroundRecorderProps> = ({
 
       // Set up media recorder for continuous recording
       mediaRecorderRef.current = new MediaRecorder(stream, {
-        mimeType: 'audio/webm;codecs=opus'
+        mimeType: "audio/webm;codecs=opus",
       });
 
       recordingChunksRef.current = [];
@@ -57,7 +57,7 @@ export const BackgroundRecorder: React.FC<BackgroundRecorderProps> = ({
 
       mediaRecorderRef.current.onstop = () => {
         if (recordingChunksRef.current.length > 0) {
-          const audioBlob = new Blob(recordingChunksRef.current, { type: 'audio/webm' });
+          const audioBlob = new Blob(recordingChunksRef.current, { type: "audio/webm" });
           processAudioChunk(audioBlob);
           recordingChunksRef.current = [];
         }
@@ -74,7 +74,7 @@ export const BackgroundRecorder: React.FC<BackgroundRecorderProps> = ({
           analyserRef.current.getByteFrequencyData(dataArray);
           const average = dataArray.reduce((a, b) => a + b) / dataArray.length;
           const level = average / 255;
-          
+
           setAudioLevel(level);
 
           // Voice activity detection
@@ -89,7 +89,7 @@ export const BackgroundRecorder: React.FC<BackgroundRecorderProps> = ({
             if (!silenceTimeoutRef.current) {
               silenceTimeoutRef.current = setTimeout(() => {
                 // End of phrase detected
-                if (mediaRecorderRef.current && mediaRecorderRef.current.state === 'recording') {
+                if (mediaRecorderRef.current && mediaRecorderRef.current.state === "recording") {
                   mediaRecorderRef.current.stop();
                   // Restart recording for next phrase
                   setTimeout(() => {
@@ -103,16 +103,15 @@ export const BackgroundRecorder: React.FC<BackgroundRecorderProps> = ({
             }
           }
         }
-        
+
         if (isActive) {
           animationRef.current = requestAnimationFrame(detectVoiceActivity);
         }
       };
 
       detectVoiceActivity();
-
     } catch (error) {
-      console.error('Error starting background recording:', error);
+      console.error("Error starting background recording:", error);
     }
   }, [isActive]);
 
@@ -120,15 +119,15 @@ export const BackgroundRecorder: React.FC<BackgroundRecorderProps> = ({
     if (mediaRecorderRef.current) {
       mediaRecorderRef.current.stop();
     }
-    
+
     if (animationRef.current) {
       cancelAnimationFrame(animationRef.current);
     }
-    
+
     if (silenceTimeoutRef.current) {
       clearTimeout(silenceTimeoutRef.current);
     }
-    
+
     if (audioContextRef.current) {
       audioContextRef.current.close();
     }
@@ -138,25 +137,29 @@ export const BackgroundRecorder: React.FC<BackgroundRecorderProps> = ({
   }, []);
 
   // Process audio chunk (mock transcription for demo)
-  const processAudioChunk = useCallback(async (audioBlob: Blob) => {
-    // In a real implementation, this would send to transcription service
-    // For demo, we'll simulate phrase detection
-    if (audioBlob.size > 1000) { // Only process chunks with actual audio
-      const mockPhrases = [
-        "I need to finish this project by tomorrow",
-        "Can you help me with this task?",
-        "Let me think about that for a moment",
-        "That sounds like a great idea",
-        "I'm not sure about this approach"
-      ];
-      
-      const randomPhrase = mockPhrases[Math.floor(Math.random() * mockPhrases.length)];
-      const confidence = 0.7 + Math.random() * 0.3; // Random confidence 0.7-1.0
-      
-      setDetectedPhrases(prev => [...prev.slice(-4), randomPhrase]); // Keep last 5
-      onPhraseDetected(randomPhrase, confidence);
-    }
-  }, [onPhraseDetected]);
+  const processAudioChunk = useCallback(
+    async (audioBlob: Blob) => {
+      // In a real implementation, this would send to transcription service
+      // For demo, we'll simulate phrase detection
+      if (audioBlob.size > 1000) {
+        // Only process chunks with actual audio
+        const mockPhrases = [
+          "I need to finish this project by tomorrow",
+          "Can you help me with this task?",
+          "Let me think about that for a moment",
+          "That sounds like a great idea",
+          "I'm not sure about this approach",
+        ];
+
+        const randomPhrase = mockPhrases[Math.floor(Math.random() * mockPhrases.length)];
+        const confidence = 0.7 + Math.random() * 0.3; // Random confidence 0.7-1.0
+
+        setDetectedPhrases((prev) => [...prev.slice(-4), randomPhrase]); // Keep last 5
+        onPhraseDetected(randomPhrase, confidence);
+      }
+    },
+    [onPhraseDetected],
+  );
 
   // Effect to start/stop listening based on isActive
   useEffect(() => {
@@ -182,16 +185,16 @@ export const BackgroundRecorder: React.FC<BackgroundRecorderProps> = ({
     <div className="background-recorder">
       <div className="recorder-status">
         <div className="status-indicator">
-          <div className={`pulse ${isListening ? 'active' : ''}`} />
-          <span>{isListening ? 'Listening...' : 'Initializing...'}</span>
+          <div className={`pulse ${isListening ? "active" : ""}`} />
+          <span>{isListening ? "Listening..." : "Initializing..."}</span>
         </div>
-        
+
         <div className="audio-level-mini">
-          <div 
+          <div
             className="level-bar"
-            style={{ 
+            style={{
               width: `${Math.max(5, audioLevel * 100)}%`,
-              backgroundColor: audioLevel > SILENCE_THRESHOLD ? '#4299e1' : '#e2e8f0'
+              backgroundColor: audioLevel > SILENCE_THRESHOLD ? "#4299e1" : "#e2e8f0",
             }}
           />
         </div>
@@ -278,7 +281,9 @@ export const BackgroundRecorder: React.FC<BackgroundRecorderProps> = ({
         .level-bar {
           height: 100%;
           border-radius: 2px;
-          transition: width 0.1s ease, background-color 0.2s ease;
+          transition:
+            width 0.1s ease,
+            background-color 0.2s ease;
         }
 
         .detected-phrases {

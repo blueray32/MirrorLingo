@@ -1,47 +1,48 @@
-import { APIGatewayProxyEvent, APIGatewayProxyResult } from 'aws-lambda';
-import { TranscriptionService } from '../services/transcriptionService';
+import { APIGatewayProxyEvent, APIGatewayProxyResult } from "aws-lambda";
+import { TranscriptionService } from "../services/transcriptionService";
 
 const CORS_HEADERS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,x-user-id',
-  'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS'
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,x-user-id",
+  "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS",
 };
 
 export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> => {
-  console.log('Audio processing event:', JSON.stringify(event, null, 2));
+  console.log("Audio processing event:", JSON.stringify(event, null, 2));
 
   try {
     // Handle CORS preflight
-    if (event.httpMethod === 'OPTIONS') {
+    if (event.httpMethod === "OPTIONS") {
       return {
         statusCode: 200,
         headers: CORS_HEADERS,
-        body: ''
+        body: "",
       };
     }
 
-    if (event.httpMethod !== 'POST') {
+    if (event.httpMethod !== "POST") {
       return {
         statusCode: 405,
         headers: CORS_HEADERS,
-        body: JSON.stringify({ error: 'Method not allowed' })
+        body: JSON.stringify({ error: "Method not allowed" }),
       };
     }
 
-    const userId = event.headers['x-user-id'];
+    const userId = event.headers["x-user-id"];
     if (!userId) {
       return {
         statusCode: 400,
         headers: CORS_HEADERS,
-        body: JSON.stringify({ error: 'User ID required' })
+        body: JSON.stringify({ error: "User ID required" }),
       };
     }
-    
+
     if (!event.body) {
       return {
         statusCode: 400,
         headers: CORS_HEADERS,
-        body: JSON.stringify({ error: 'Audio data required' })
+        body: JSON.stringify({ error: "Audio data required" }),
       };
     }
 
@@ -52,7 +53,7 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
       return {
         statusCode: 400,
         headers: CORS_HEADERS,
-        body: JSON.stringify({ error: 'Audio data required' })
+        body: JSON.stringify({ error: "Audio data required" }),
       };
     }
 
@@ -60,7 +61,7 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
     const result = await TranscriptionService.processAudio(
       audioData,
       userId,
-      contentType || 'audio/webm'
+      contentType || "audio/webm",
     );
 
     return {
@@ -68,20 +69,19 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
       headers: CORS_HEADERS,
       body: JSON.stringify({
         success: true,
-        data: result
-      })
+        data: result,
+      }),
     };
-
   } catch (error) {
-    console.error('Error processing audio:', error);
-    
+    console.error("Error processing audio:", error);
+
     return {
       statusCode: 500,
       headers: CORS_HEADERS,
       body: JSON.stringify({
         success: false,
-        error: error instanceof Error ? error.message : 'Failed to process audio recording'
-      })
+        error: error instanceof Error ? error.message : "Failed to process audio recording",
+      }),
     };
   }
 };
