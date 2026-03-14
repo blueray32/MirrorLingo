@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it } from '@jest/globals'
 import { SpacedRepetitionScheduler, ReviewItem, PerformanceRating } from '../../frontend/src/utils/spacedRepetition'
 
 describe('SpacedRepetitionScheduler', () => {
