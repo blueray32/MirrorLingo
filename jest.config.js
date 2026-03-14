@@ -6,13 +6,7 @@ module.exports = {
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json'],
   transform: {
     '^.+\\.tsx?$': ['ts-jest', {
-      tsconfig: {
-        target: 'ES2020',
-        module: 'commonjs',
-        esModuleInterop: true,
-        skipLibCheck: true,
-        strict: true
-      }
+      tsconfig: '<rootDir>/tsconfig.test.json'
     }]
   },
   moduleNameMapper: {

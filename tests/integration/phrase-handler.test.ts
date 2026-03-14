@@ -1,3 +1,4 @@
+import { describe, expect, it } from '@jest/globals'
 import '../setup/aws-mocks' // Import AWS service mocks
 import { handler } from '../../backend/src/handlers/phrase-handler'
 import { APIGatewayProxyEvent, Context } from 'aws-lambda'

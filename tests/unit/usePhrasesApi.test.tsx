@@ -1,9 +1,22 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { usePhrasesApi } from '../../frontend/src/hooks/usePhrasesApi'
 
 // Mock the hook
 jest.mock('../../frontend/src/hooks/usePhrasesApi')
-const mockUsePhrasesApi = usePhrasesApi as jest.MockedFunction<typeof usePhrasesApi>
+const mockUsePhrasesApi = jest.mocked(usePhrasesApi)
+
+type HookResult = ReturnType<typeof usePhrasesApi>
+
+const createMockHookResult = (overrides: Partial<HookResult> = {}): HookResult => ({
+  isLoading: false,
+  error: null,
+  phrases: [],
+  profile: null,
+  submitPhrases: async () => true,
+  loadPhrases: async () => true,
+  clearError: () => {},
+  ...overrides
+})
 
 describe('usePhrasesApi', () => {
   beforeEach(() => {
@@ -11,32 +24,14 @@ describe('usePhrasesApi', () => {
   })
 
   it('should validate phrases correctly', () => {
-    const phrases = ['Hello world', 'How are you?', 'Good morning']
-
-    mockUsePhrasesApi.mockReturnValue({
-      isLoading: false,
-      error: null,
-      phrases: [],
-      profile: null,
-      submitPhrases: jest.fn().mockResolvedValue(true),
-      loadPhrases: jest.fn().mockResolvedValue(true),
-      clearError: jest.fn()
-    })
+    mockUsePhrasesApi.mockReturnValue(createMockHookResult())
 
     const { submitPhrases } = usePhrasesApi()
     expect(submitPhrases).toBeDefined()
   })
 
   it('should handle loading state', () => {
-    mockUsePhrasesApi.mockReturnValue({
-      isLoading: true,
-      error: null,
-      phrases: [],
-      profile: null,
-      submitPhrases: jest.fn(),
-      loadPhrases: jest.fn(),
-      clearError: jest.fn()
-    })
+    mockUsePhrasesApi.mockReturnValue(createMockHookResult({ isLoading: true }))
 
     const { isLoading } = usePhrasesApi()
     expect(isLoading).toBe(true)
@@ -44,15 +39,7 @@ describe('usePhrasesApi', () => {
 
   it('should handle error state', () => {
     const errorMessage = 'Network error'
-    mockUsePhrasesApi.mockReturnValue({
-      isLoading: false,
-      error: errorMessage,
-      phrases: [],
-      profile: null,
-      submitPhrases: jest.fn(),
-      loadPhrases: jest.fn(),
-      clearError: jest.fn()
-    })
+    mockUsePhrasesApi.mockReturnValue(createMockHookResult({ error: errorMessage }))
 
     const { error } = usePhrasesApi()
     expect(error).toBe(errorMessage)
